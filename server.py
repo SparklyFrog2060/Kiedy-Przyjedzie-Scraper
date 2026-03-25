@@ -54,71 +54,41 @@ async def api_get_mpk_departures(stop_id: str):
 
 @app.get("/api/departures/{stop_id}")
 async def get_departures(stop_id: str):
-    """Pobiera na żywo odjazdy dla danego stop ID."""
-    url = f"{BASE_URL}/#/stops/{stop_id}/departures"
+    """Pobiera odjazdy bezpośrednio z API Wieliczki (bez przeglądarki)."""
+    import httpx
     
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True)
-        # Otwieramy nowy kontekst bez ładowania zbędnych zasobów by być jak najszybszym
-        context = await browser.new_context()
-        page = await context.new_page()
-        
-        # Filtrowanie multimedów
-        await page.route("**/*.{png,jpg,jpeg,gif,webp,woff,woff2,ttf,svg}", lambda r: r.abort())
-        
-        try:
-            await page.goto(url, wait_until="domcontentloaded", timeout=20_000)
+    # Ukryty endpoint API, z którego korzysta strona Wieliczki
+    api_url = f"https://wieliczka.kiedyprzyjedzie.pl/api/stops/{stop_id}/departures"
+    
+    try:
+        async with httpx.AsyncClient() as client:
+            # Udajemy przeglądarkę, żeby nas nie zablokowali
+            headers = {"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X)"}
+            response = await client.get(api_url, headers=headers, timeout=10.0)
             
-            # Czekamy aż lista załaduje się lub pojawi się stan 'brak odjazdów'
-            try:
-                await page.wait_for_selector(".departure-list__wrapper, .empty-state", timeout=8_000)
-                await page.wait_for_timeout(500)  # krótka akomodacja na Vue
-            except Exception:
-                pass
-
-            departures = await page.evaluate("""() => {
-                const results = [];
-                const wrappers = document.querySelectorAll('.departure-wrapper');
+            if response.status_code != 200:
+                raise HTTPException(status_code=response.status_code, detail="Błąd API Wieliczki")
+            
+            data = response.json()
+            
+            # Mapujemy dane z JSONa na Twój format
+            departures = []
+            for dep in data.get("departures", []):
+                departures.append({
+                    "line": dep.get("line_name"),
+                    "direction": dep.get("direction"),
+                    "timeRaw": dep.get("time_text") # Np. "5 min" lub "12:30"
+                })
                 
-                for (const wrapper of wrappers) {
-                    const lineEl = wrapper.querySelector('.departure__signature--number span');
-                    const line = lineEl ? lineEl.textContent.trim() : '';
-
-                    const dirEl = wrapper.querySelector('.departure__info__line-direction');
-                    const direction = dirEl ? dirEl.textContent.trim() : '';
-
-                    const onlyValueEl = wrapper.querySelector('.departure__time .only-value');
-                    const imminentEl = wrapper.querySelector('.departure__time .imminent-text');
-                    let timeRaw = '';
-                    if (onlyValueEl) {
-                        timeRaw = onlyValueEl.textContent.trim();
-                    } else if (imminentEl) {
-                        timeRaw = imminentEl.textContent.trim();
-                    }
-
-                    results.push({ line, direction, timeRaw });
-                }
-                return results;
-            }""")
-
-            # Pobieram jeszcze nazwę samego przystanku ze strony (jeśli istnieje)
-            stop_name = await page.evaluate("""() => {
-                const stopHeader = document.querySelector('.stop-header__name');
-                return stopHeader ? stopHeader.textContent.trim() : null;
-            }""")
-
-            await browser.close()
-            
             return {
                 "success": True,
                 "stop_id": stop_id,
-                "stop_name": stop_name,
+                "stop_name": data.get("stop_name", "Przystanek"),
                 "departures": departures
             }
             
-        except Exception as e:
-            await browser.close()
-            raise HTTPException(status_code=500, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Błąd połączenia: {str(e)}")
 
 # Zamontowanie podfolderu static tak, żeby zaciągał pliki CSS/JS
 app.mount("/static", StaticFiles(directory="static"), name="static")
