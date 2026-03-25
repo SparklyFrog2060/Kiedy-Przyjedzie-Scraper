@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wsiadamy! v2 – Komunikacja</title>
+    <!-- Nowoczesna typografia Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <!-- Animowane tło gradientowe -->
+    <div class="bg-gradient"></div>
+
+    <div class="container">
+        <!-- Dashboard Header -->
+        <header class="glass-panel main-header dashboard">
+            <div class="logo-area">
+                <h1 class="logo">Wsiadamy<span>!</span> <span class="version-tag" id="appVersionTag">v2</span></h1>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="stopSearch" placeholder="Szukaj linii lub przystanku (np. J1 lub nazwa)..." autocomplete="off">
+                <div id="searchSpinner" class="spinner" style="display: none;"></div>
+                <ul id="searchResults" class="search-results glass-panel" style="display: none;"></ul>
+            </div>
+        </header>
+
+        <!-- Komunikaty błędów -->
+        <div id="errorBanner" class="error-banner glass-panel" style="display: none;"></div>
+
+        <!-- Widok Linii (Rozkład) -->
+        <main id="lineView" class="board" style="display: none;">
+            <div class="board-header glass-panel">
+                <button class="back-btn">←</button>
+                <div class="line-info">
+                    <div class="line-badge" id="viewLineBadge">J1</div>
+                    <div class="line-title-group">
+                        <h2 id="viewLineName">Linia J1</h2>
+                        <p class="company-sig-small">Wielicka Spółka Transportowa</p>
+                    </div>
+                </div>
+                <div class="direction-toggle" id="dirToggle">
+                    <!-- Kierunki będą wstrzykiwane -->
+                </div>
+            </div>
+            <div class="board-body glass-panel schedule-container">
+                <div id="lineScheduleList" class="schedule-list">
+                    <!-- Rozkład będzie tutaj -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Główny widok odjazdów (Przystanek) -->
+        <main id="departuresBoard" class="board" style="display: none;">
+            <div class="board-header glass-panel">
+                <button class="back-btn">←</button>
+                <div class="stop-info">
+                    <h2 id="currentStopName">Nazwa Przystanku</h2>
+                    <p class="stop-id" id="currentStopId">ID: 0000000</p>
+                </div>
+                <div class="live-indicator">
+                    <span class="pulse-dot"></span> LIVE
+                </div>
+            </div>
+
+            <div class="board-body glass-panel">
+                <!-- Skeleton loader i animacja autobusu -->
+                <div id="loadingSkeleton" class="skeleton-container" style="display: none;">
+                    <div class="loading-bus">
+                        <div class="bus-wrap">🚌</div>
+                        <div class="road"></div>
+                        <div class="loading-text">POBIERANIE DANYCH...</div>
+                        <p class="company-sig-small">Wielicka Spółka Transportowa</p>
+                    </div>
+                </div>
+
+                <!-- Lista odjazdów -->
+                <div id="departuresList" class="departures-list">
+                    <!-- Elementy odjazdów -->
+                </div>
+            </div>
+            <p class="refresh-info">Odświeżanie za <span id="countdown">30s</span></p>
+        </main>
+        
+        <!-- Stan powitalny (pusty po usunięciu kafelka) -->
+        <main id="welcomeState" class="welcome-container">
+            <!-- Usunięto kafelkę powitalną na prośbę użytkownika -->
+        </main>
+    </div>
+
+    <!-- Skrypty UI i Logiki -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

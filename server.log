@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/filipocytko/Desktop/Kiedy Przyjedzie Scraper/server.py", line 10, in <module>
+    from krakow_mpk import get_mpk_stops, get_mpk_departures
+  File "/Users/filipocytko/Desktop/Kiedy Przyjedzie Scraper/krakow_mpk.py", line 2, in <module>
+    import httpx
+ModuleNotFoundError: No module named 'httpx'

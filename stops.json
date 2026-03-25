@@ -1,0 +1,1179 @@
+{
+  "stops": [
+    {
+      "name": "Wieliczka Centrum Dw.",
+      "variants": [
+        {
+          "stopId": "2359117:1898445",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/2359117:1898445/departures"
+        },
+        {
+          "stopId": "2359117:1898444",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/2359117:1898444/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Szyb Daniłowicza",
+      "variants": [
+        {
+          "stopId": "1832093:1911105",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/1832093:1911105/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Klaśnieńska",
+      "variants": [
+        {
+          "stopId": "1832092:1898457",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/1832092:1898457/departures"
+        },
+        {
+          "stopId": "1832092:1898458",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/1832092:1898458/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Sąd",
+      "variants": [
+        {
+          "stopId": "1832116:1898480",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/1832116:1898480/departures"
+        },
+        {
+          "stopId": "1832116:1898479",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/1832116:1898479/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Solne Miasto",
+      "variants": [
+        {
+          "stopId": "1832119:1898481",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/1832119:1898481/departures"
+        },
+        {
+          "stopId": "1832119:1898482",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/1832119:1898482/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka ul.J.Jedynaka",
+      "variants": [
+        {
+          "stopId": "2359131:1898454",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/2359131:1898454/departures"
+        },
+        {
+          "stopId": "2359131:1898453",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/2359131:1898453/departures"
+        }
+      ]
+    },
+    {
+      "name": "Grabówki Żłobek",
+      "variants": [
+        {
+          "stopId": "2359034:1898242",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/2359034:1898242/departures"
+        },
+        {
+          "stopId": "2359034:1898241",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/2359034:1898241/departures"
+        }
+      ]
+    },
+    {
+      "name": "Grabówki Krzyżówka",
+      "variants": [
+        {
+          "stopId": "2359033:1898233",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/2359033:1898233/departures"
+        },
+        {
+          "stopId": "2359033:1898234",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/2359033:1898234/departures"
+        }
+      ]
+    },
+    {
+      "name": "Siercza Zbiorniki",
+      "variants": [
+        {
+          "stopId": "2359095:1898385",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/2359095:1898385/departures"
+        },
+        {
+          "stopId": "2359095:1898386",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/2359095:1898386/departures"
+        }
+      ]
+    },
+    {
+      "name": "Siercza Stacja Paliw",
+      "variants": [
+        {
+          "stopId": "1832025:1898570",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/1832025:1898570/departures"
+        }
+      ]
+    },
+    {
+      "name": "Siercza Sosna",
+      "variants": [
+        {
+          "stopId": "2359094:1898390",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/2359094:1898390/departures"
+        },
+        {
+          "stopId": "2359094:1898389",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/2359094:1898389/departures"
+        }
+      ]
+    },
+    {
+      "name": "Siercza Sklep",
+      "variants": [
+        {
+          "stopId": "2359093:1898391",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/2359093:1898391/departures"
+        },
+        {
+          "stopId": "2359093:1898392",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/2359093:1898392/departures"
+        }
+      ]
+    },
+    {
+      "name": "Koźmice Wielkie Kopce",
+      "variants": [
+        {
+          "stopId": "2359055:1898384",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/2359055:1898384/departures"
+        },
+        {
+          "stopId": "2359055:1898383",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/2359055:1898383/departures"
+        }
+      ]
+    },
+    {
+      "name": "Koźmice Wielkie Stara Poczta",
+      "variants": [
+        {
+          "stopId": "2359057:1898306",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/2359057:1898306/departures"
+        },
+        {
+          "stopId": "2359057:1898291",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/2359057:1898291/departures"
+        },
+        {
+          "stopId": "2359057:1898290",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/2359057:1898290/departures"
+        }
+      ]
+    },
+    {
+      "name": "Janowice Wilga",
+      "variants": [
+        {
+          "stopId": "1831919:1898263",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/1831919:1898263/departures"
+        }
+      ]
+    },
+    {
+      "name": "Janowice Dwór",
+      "variants": [
+        {
+          "stopId": "1831924:1898268",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/1831924:1898268/departures"
+        }
+      ]
+    },
+    {
+      "name": "Janowice Pod Szkołą",
+      "variants": [
+        {
+          "stopId": "1831929:1898274",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/1831929:1898274/departures"
+        }
+      ]
+    },
+    {
+      "name": "Janowice Szkoła",
+      "variants": [
+        {
+          "stopId": "1831930:1898275",
+          "label": "J1 -> Janowice",
+          "href": "#/stops/1831930:1898275/departures"
+        },
+        {
+          "stopId": "1831930:1898276",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/1831930:1898276/departures"
+        }
+      ]
+    },
+    {
+      "name": "Janowice Szwaby",
+      "variants": [
+        {
+          "stopId": "1831921:1898265",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/1831921:1898265/departures"
+        }
+      ]
+    },
+    {
+      "name": "Janowice Granica",
+      "variants": [
+        {
+          "stopId": "1831927:1898270",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/1831927:1898270/departures"
+        },
+        {
+          "stopId": "1831927:1898271",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/1831927:1898271/departures"
+        }
+      ]
+    },
+    {
+      "name": "Janowice Panciawa I",
+      "variants": [
+        {
+          "stopId": "2359046:1898272",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/2359046:1898272/departures"
+        },
+        {
+          "stopId": "2359046:1898273",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/2359046:1898273/departures"
+        }
+      ]
+    },
+    {
+      "name": "Rzeszotary Panciawa",
+      "variants": [
+        {
+          "stopId": "1832010:1898507",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/1832010:1898507/departures"
+        }
+      ]
+    },
+    {
+      "name": "Janowice Bałówka I",
+      "variants": [
+        {
+          "stopId": "2359044:1898266",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/2359044:1898266/departures"
+        }
+      ]
+    },
+    {
+      "name": "Janowice Bałówka II",
+      "variants": [
+        {
+          "stopId": "2359045:1898267",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/2359045:1898267/departures"
+        }
+      ]
+    },
+    {
+      "name": "Janowice Karczma",
+      "variants": [
+        {
+          "stopId": "1831925:1898269",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/1831925:1898269/departures"
+        }
+      ]
+    },
+    {
+      "name": "Koźmice Wielkie Podjanowice",
+      "variants": [
+        {
+          "stopId": "2359056:1898264",
+          "label": "J1 -> Wieliczka",
+          "href": "#/stops/2359056:1898264/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Mediateka",
+      "variants": [
+        {
+          "stopId": "1832100:1898463",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/1832100:1898463/departures"
+        },
+        {
+          "stopId": "1832100:1898462",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/1832100:1898462/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Chopina",
+      "variants": [
+        {
+          "stopId": "1832087:1898447",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/1832087:1898447/departures"
+        },
+        {
+          "stopId": "1832087:1898448",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/1832087:1898448/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Pod Baranem",
+      "variants": [
+        {
+          "stopId": "2359126:1898379",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/2359126:1898379/departures"
+        },
+        {
+          "stopId": "2359126:1898380",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/2359126:1898380/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Osiedle Zdrojowe",
+      "variants": [
+        {
+          "stopId": "2359124:1898376",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/2359124:1898376/departures"
+        },
+        {
+          "stopId": "2359124:1898377",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/2359124:1898377/departures"
+        }
+      ]
+    },
+    {
+      "name": "Siercza Chalakówka",
+      "variants": [
+        {
+          "stopId": "2359090:1898381",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/2359090:1898381/departures"
+        },
+        {
+          "stopId": "2359090:1898382",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/2359090:1898382/departures"
+        }
+      ]
+    },
+    {
+      "name": "Siercza Centrum",
+      "variants": [
+        {
+          "stopId": "2359089:1898387",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/2359089:1898387/departures"
+        },
+        {
+          "stopId": "2359089:1898388",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/2359089:1898388/departures"
+        }
+      ]
+    },
+    {
+      "name": "Koźmice Wielkie Centrum",
+      "variants": [
+        {
+          "stopId": "1831940:1898294",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/1831940:1898294/departures"
+        },
+        {
+          "stopId": "1831940:1898295",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/1831940:1898295/departures"
+        }
+      ]
+    },
+    {
+      "name": "Koźmice Wielkie Bugaj",
+      "variants": [
+        {
+          "stopId": "1831939:1898292",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/1831939:1898292/departures"
+        },
+        {
+          "stopId": "1831939:1898293",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/1831939:1898293/departures"
+        }
+      ]
+    },
+    {
+      "name": "Koźmice Wielkie Dąbrowy I",
+      "variants": [
+        {
+          "stopId": "2359051:1898297",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/2359051:1898297/departures"
+        },
+        {
+          "stopId": "2359051:1898296",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/2359051:1898296/departures"
+        }
+      ]
+    },
+    {
+      "name": "Koźmice Wielkie Dąbrowy II",
+      "variants": [
+        {
+          "stopId": "2359052:1898298",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/2359052:1898298/departures"
+        },
+        {
+          "stopId": "2359052:1898299",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/2359052:1898299/departures"
+        }
+      ]
+    },
+    {
+      "name": "Koźmice Wielkie Dąbrowy",
+      "variants": [
+        {
+          "stopId": "2359054:1898167",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/2359054:1898167/departures"
+        },
+        {
+          "stopId": "2359054:1898168",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/2359054:1898168/departures"
+        }
+      ]
+    },
+    {
+      "name": "Byszyce Kopce",
+      "variants": [
+        {
+          "stopId": "2359012:1898300",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/2359012:1898300/departures"
+        }
+      ]
+    },
+    {
+      "name": "Byszyce Centrum",
+      "variants": [
+        {
+          "stopId": "2359010:1898593",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/2359010:1898593/departures"
+        },
+        {
+          "stopId": "2359010:1898594",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/2359010:1898594/departures"
+        }
+      ]
+    },
+    {
+      "name": "Gorzków Pod Pasiekami",
+      "variants": [
+        {
+          "stopId": "2359028:1898173",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/2359028:1898173/departures"
+        },
+        {
+          "stopId": "2359028:1898172",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/2359028:1898172/departures"
+        }
+      ]
+    },
+    {
+      "name": "Gorzków OSP",
+      "variants": [
+        {
+          "stopId": "1831892:1898215",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/1831892:1898215/departures"
+        },
+        {
+          "stopId": "1831892:1898216",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/1831892:1898216/departures"
+        }
+      ]
+    },
+    {
+      "name": "Gorzkow Czarnociny Dolne",
+      "variants": [
+        {
+          "stopId": "2359024:1898211",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/2359024:1898211/departures"
+        },
+        {
+          "stopId": "2359024:1898212",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/2359024:1898212/departures"
+        }
+      ]
+    },
+    {
+      "name": "Gorzków Czarnociny Dolne II",
+      "variants": [
+        {
+          "stopId": "2359025:1898219",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/2359025:1898219/departures"
+        },
+        {
+          "stopId": "2359025:1898220",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/2359025:1898220/departures"
+        }
+      ]
+    },
+    {
+      "name": "Gorzków Czarnociny Dolne III",
+      "variants": [
+        {
+          "stopId": "2359026:1898222",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/2359026:1898222/departures"
+        },
+        {
+          "stopId": "2359026:1898221",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/2359026:1898221/departures"
+        }
+      ]
+    },
+    {
+      "name": "Jankówka Pogwizdów",
+      "variants": [
+        {
+          "stopId": "2359043:1898259",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/2359043:1898259/departures"
+        },
+        {
+          "stopId": "2359043:1898260",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/2359043:1898260/departures"
+        }
+      ]
+    },
+    {
+      "name": "Jankówka Skrzyżowanie",
+      "variants": [
+        {
+          "stopId": "1831918:1898262",
+          "label": "R2 -> Jankówka Skrzyżowanie",
+          "href": "#/stops/1831918:1898262/departures"
+        },
+        {
+          "stopId": "1831918:1898261",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/1831918:1898261/departures"
+        }
+      ]
+    },
+    {
+      "name": "Koźmice Wielkie Dąbrowy III",
+      "variants": [
+        {
+          "stopId": "2359053:1898301",
+          "label": "R2 -> Wieliczka Centrum",
+          "href": "#/stops/2359053:1898301/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Mickiewicza",
+      "variants": [
+        {
+          "stopId": "1832102:1898465",
+          "label": "G4 -> Brzegi Pętla",
+          "href": "#/stops/1832102:1898465/departures"
+        },
+        {
+          "stopId": "1832102:1898466",
+          "label": "G4 -> Wieliczka Centrum",
+          "href": "#/stops/1832102:1898466/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Arena Lekkoatletyczna",
+      "variants": [
+        {
+          "stopId": "1832084:1898439",
+          "label": "G4 -> Brzegi Pętla",
+          "href": "#/stops/1832084:1898439/departures"
+        },
+        {
+          "stopId": "1832084:1898440",
+          "label": "G4 -> Wieliczka Centrum",
+          "href": "#/stops/1832084:1898440/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Winnicka",
+      "variants": [
+        {
+          "stopId": "2359132:1898158",
+          "label": "G4 -> Brzegi Pętla",
+          "href": "#/stops/2359132:1898158/departures"
+        },
+        {
+          "stopId": "2359132:1898159",
+          "label": "G4 -> Wieliczka Centrum",
+          "href": "#/stops/2359132:1898159/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Os. Bogucice",
+      "variants": [
+        {
+          "stopId": "2359123:1898194",
+          "label": "G4 -> Brzegi Pętla",
+          "href": "#/stops/2359123:1898194/departures"
+        },
+        {
+          "stopId": "2359123:1898195",
+          "label": "G4 -> Wieliczka Centrum",
+          "href": "#/stops/2359123:1898195/departures"
+        }
+      ]
+    },
+    {
+      "name": "Czarnochowice Wygoda",
+      "variants": [
+        {
+          "stopId": "2024565:2096443",
+          "label": "G4 -> Brzegi Pętla",
+          "href": "#/stops/2024565:2096443/departures"
+        },
+        {
+          "stopId": "2024565:2096444",
+          "label": "G4 -> Wieliczka Centrum",
+          "href": "#/stops/2024565:2096444/departures"
+        }
+      ]
+    },
+    {
+      "name": "Czarnochowice Osiedle",
+      "variants": [
+        {
+          "stopId": "1831873:1898672",
+          "label": "G4 -> Brzegi Pętla",
+          "href": "#/stops/1831873:1898672/departures"
+        },
+        {
+          "stopId": "1831873:1898671",
+          "label": "G4 -> Wieliczka Centrum",
+          "href": "#/stops/1831873:1898671/departures"
+        }
+      ]
+    },
+    {
+      "name": "Czarnochowice Kościół",
+      "variants": [
+        {
+          "stopId": "2359016:1898187",
+          "label": "G4 -> Brzegi Pętla",
+          "href": "#/stops/2359016:1898187/departures"
+        },
+        {
+          "stopId": "2359016:1898188",
+          "label": "G4 -> Wieliczka Centrum",
+          "href": "#/stops/2359016:1898188/departures"
+        }
+      ]
+    },
+    {
+      "name": "Śledziejowice Europejska",
+      "variants": [
+        {
+          "stopId": "2359107:1898416",
+          "label": "G4 -> Brzegi Pętla",
+          "href": "#/stops/2359107:1898416/departures"
+        },
+        {
+          "stopId": "2359107:1898417",
+          "label": "G4 -> Wieliczka Centrum",
+          "href": "#/stops/2359107:1898417/departures"
+        },
+        {
+          "stopId": "2359108:1898420",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/2359108:1898420/departures"
+        },
+        {
+          "stopId": "2359108:1898418",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/2359108:1898418/departures"
+        }
+      ]
+    },
+    {
+      "name": "Śledziejowice Arka",
+      "variants": [
+        {
+          "stopId": "2359106:1898421",
+          "label": "G4 -> Brzegi Pętla",
+          "href": "#/stops/2359106:1898421/departures"
+        }
+      ]
+    },
+    {
+      "name": "Śledziejowice 2",
+      "variants": [
+        {
+          "stopId": "2359108:1898420",
+          "label": "G4 -> Brzegi Pętla",
+          "href": "#/stops/2359108:1898420/departures"
+        },
+        {
+          "stopId": "2359108:1898419",
+          "label": "G4 -> Wieliczka Centrum",
+          "href": "#/stops/2359108:1898419/departures"
+        }
+      ]
+    },
+    {
+      "name": "Śledziejowice Szkoła",
+      "variants": [
+        {
+          "stopId": "1832060:1898423",
+          "label": "G4 -> Brzegi Pętla",
+          "href": "#/stops/1832060:1898423/departures"
+        },
+        {
+          "stopId": "1832060:1898422",
+          "label": "G4 -> Wieliczka Centrum",
+          "href": "#/stops/1832060:1898422/departures"
+        }
+      ]
+    },
+    {
+      "name": "Kokotów 1",
+      "variants": [
+        {
+          "stopId": "2359048:1898282",
+          "label": "G4 -> Brzegi Pętla",
+          "href": "#/stops/2359048:1898282/departures"
+        },
+        {
+          "stopId": "2359048:1898283",
+          "label": "G4 -> Wieliczka Centrum",
+          "href": "#/stops/2359048:1898283/departures"
+        }
+      ]
+    },
+    {
+      "name": "Kokotów Wiadukt",
+      "variants": [
+        {
+          "stopId": "1831934:1898286",
+          "label": "G4 -> Brzegi Pętla",
+          "href": "#/stops/1831934:1898286/departures"
+        },
+        {
+          "stopId": "1831934:1898287",
+          "label": "G4 -> Wieliczka Centrum",
+          "href": "#/stops/1831934:1898287/departures"
+        }
+      ]
+    },
+    {
+      "name": "Kokotów Strefa Aktywności Gospodarczej",
+      "variants": [
+        {
+          "stopId": "2359048:1898282_SAG",
+          "label": "G4 -> Brzegi Pętla",
+          "href": "#/stops/2359048:1898282_SAG/departures"
+        },
+        {
+          "stopId": "2359048:1898282_SAG_DIR2",
+          "label": "G4 -> Wieliczka Centrum",
+          "href": "#/stops/2359048:1898282_SAG_DIR2/departures"
+        }
+      ]
+    },
+    {
+      "name": "Brzegi Pętla",
+      "variants": [
+        {
+          "stopId": "1831856:1898164",
+          "label": "G4 -> Brzegi Pętla",
+          "href": "#/stops/1831856:1898164/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Klasztor",
+      "variants": [
+        {
+          "stopId": "1832091:1898456",
+          "label": "G4 -> Wieliczka Centrum",
+          "href": "#/stops/1832091:1898456/departures"
+        },
+        {
+          "stopId": "1832091:1898455",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/1832091:1898455/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Centrum",
+      "variants": [
+        {
+          "stopId": "2359117:1898444",
+          "label": "G4 -> Wieliczka Centrum",
+          "href": "#/stops/2359117:1898444/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Cmentarz",
+      "variants": [
+        {
+          "stopId": "1832088:1898450",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/1832088:1898450/departures"
+        },
+        {
+          "stopId": "1832088:1898449",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/1832088:1898449/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Os. Lekarka",
+      "variants": [
+        {
+          "stopId": "1832108:1898469",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/1832108:1898469/departures"
+        },
+        {
+          "stopId": "1832108:1898470",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/1832108:1898470/departures"
+        }
+      ]
+    },
+    {
+      "name": "Wieliczka Politechniczna",
+      "variants": [
+        {
+          "stopId": "2359127:1898472",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/2359127:1898472/departures"
+        },
+        {
+          "stopId": "2359127:1898471",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/2359127:1898471/departures"
+        }
+      ]
+    },
+    {
+      "name": "Zabawa Lurańce",
+      "variants": [
+        {
+          "stopId": "2359133:1898412",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/2359133:1898412/departures"
+        },
+        {
+          "stopId": "2359133:1898413",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/2359133:1898413/departures"
+        }
+      ]
+    },
+    {
+      "name": "Śledziejowice Kresy",
+      "variants": [
+        {
+          "stopId": "2359109:1898414",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/2359109:1898414/departures"
+        },
+        {
+          "stopId": "2359109:1898415",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/2359109:1898415/departures"
+        }
+      ]
+    },
+    {
+      "name": "Kokotów Centrum",
+      "variants": [
+        {
+          "stopId": "2359048:1898281",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/2359048:1898281/departures"
+        },
+        {
+          "stopId": "2359048:1898283",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/2359048:1898283/departures"
+        }
+      ]
+    },
+    {
+      "name": "Kokotów OSP",
+      "variants": [
+        {
+          "stopId": "2359049:1898284",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/2359049:1898284/departures"
+        },
+        {
+          "stopId": "2359049:1898285",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/2359049:1898285/departures"
+        }
+      ]
+    },
+    {
+      "name": "Węgrzce Wielkie Gościniec",
+      "variants": [
+        {
+          "stopId": "1832076:1898429",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/1832076:1898429/departures"
+        },
+        {
+          "stopId": "1832076:1898428",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/1832076:1898428/departures"
+        }
+      ]
+    },
+    {
+      "name": "Węgrzce Wielkie Szkoła",
+      "variants": [
+        {
+          "stopId": "1832081:1898435",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/1832081:1898435/departures"
+        },
+        {
+          "stopId": "1832081:1898436",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/1832081:1898436/departures"
+        }
+      ]
+    },
+    {
+      "name": "Węgrzce Wielkie Krótka",
+      "variants": [
+        {
+          "stopId": "2359115:1898427",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/2359115:1898427/departures"
+        },
+        {
+          "stopId": "2359115:1898426",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/2359115:1898426/departures"
+        }
+      ]
+    },
+    {
+      "name": "Węgrzce Wielkie Krupy",
+      "variants": [
+        {
+          "stopId": "1832078:1898430",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/1832078:1898430/departures"
+        },
+        {
+          "stopId": "1832078:1898431",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/1832078:1898431/departures"
+        }
+      ]
+    },
+    {
+      "name": "Węgrzce Wielkie Krupy II",
+      "variants": [
+        {
+          "stopId": "1832077:1898564",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/1832077:1898564/departures"
+        },
+        {
+          "stopId": "1832077:1898565",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/1832077:1898565/departures"
+        }
+      ]
+    },
+    {
+      "name": "Grabie Gruczyn",
+      "variants": [
+        {
+          "stopId": "1831895:1898228",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/1831895:1898228/departures"
+        },
+        {
+          "stopId": "1831895:1898227",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/1831895:1898227/departures"
+        }
+      ]
+    },
+    {
+      "name": "Grabie Dom Kultury",
+      "variants": [
+        {
+          "stopId": "1831894:1898226",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/1831894:1898226/departures"
+        },
+        {
+          "stopId": "1831894:1898225",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/1831894:1898225/departures"
+        }
+      ]
+    },
+    {
+      "name": "Grabie Kościół",
+      "variants": [
+        {
+          "stopId": "1831896:1898229",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/1831896:1898229/departures"
+        }
+      ]
+    },
+    {
+      "name": "Grabie Skrzyżowanie",
+      "variants": [
+        {
+          "stopId": "2359029:1898223",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/2359029:1898223/departures"
+        },
+        {
+          "stopId": "2359029:1898224",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/2359029:1898224/departures"
+        }
+      ]
+    },
+    {
+      "name": "Grabie Szczurów",
+      "variants": [
+        {
+          "stopId": "1831897:1898231",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/1831897:1898231/departures"
+        },
+        {
+          "stopId": "1831897:1898230",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/1831897:1898230/departures"
+        }
+      ]
+    },
+    {
+      "name": "Brzegi Granica",
+      "variants": [
+        {
+          "stopId": "2359009:1898162",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/2359009:1898162/departures"
+        },
+        {
+          "stopId": "2359009:1898163",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/2359009:1898163/departures"
+        }
+      ]
+    },
+    {
+      "name": "Brzegi Dom Kultury",
+      "variants": [
+        {
+          "stopId": "1831854:1898160",
+          "label": "B2 -> Brzegi Pętla",
+          "href": "#/stops/1831854:1898160/departures"
+        },
+        {
+          "stopId": "1831854:1898161",
+          "label": "B2 -> Wieliczka Centrum",
+          "href": "#/stops/1831854:1898161/departures"
+        }
+      ]
+    }
+  ]
+}
