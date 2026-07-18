@@ -86,9 +86,22 @@
             <p class="refresh-info">Odświeżanie za <span id="countdown">10s</span></p>
         </main>
         
-        <!-- Stan powitalny (pusty po usunięciu kafelka) -->
+        <!-- Stan powitalny i ulubione przystanki -->
         <main id="welcomeState" class="welcome-container">
-            <!-- Usunięto kafelkę powitalną na prośbę użytkownika -->
+            <div class="favorites-panel glass-panel">
+                <div class="favorites-header">
+                    <div>
+                        <h2>Ulubione przystanki</h2>
+                        <p>Do 4 kafelków z najbliższymi kursami. Kliknij serce przy przystanku, aby dodać.</p>
+                    </div>
+                </div>
+                <div id="favoritesGrid" class="favorites-grid"></div>
+                <div id="favoritesEmpty" class="welcome-card">
+                    <div class="icon-bus">🚌</div>
+                    <h2>Brak ulubionych przystanków</h2>
+                    <p>Dodaj do 4 ulubionych przystanków, aby mieć szybki dostęp do najbliższych kursów.</p>
+                </div>
+            </div>
         </main>
     </div>
 

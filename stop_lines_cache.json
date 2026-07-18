@@ -1,0 +1,187 @@
+{
+  "wieliczka:2359117:1898445": {
+    "lines": {
+      "Z1": [
+        "Węgrzce Wielkie Pętla"
+      ],
+      "J1": [
+        "Janowice Szkoła"
+      ],
+      "B2": [
+        "Brzegi Pętla"
+      ],
+      "G3": [
+        "Golkowice Pętla"
+      ],
+      "R2": [
+        "Jankówka Skrzyżowanie"
+      ],
+      "W2": [
+        "Węgrzce Wielkie Pętla"
+      ],
+      "G4": [
+        "Brzegi Pętla"
+      ]
+    },
+    "updated": 1784385982
+  },
+  "krakow:3380": {
+    "lines": {},
+    "updated": 1784385973
+  },
+  "wieliczka:2359057:1898290": {
+    "lines": {
+      "R2": [
+        "Jankówka Skrzyżowanie"
+      ]
+    },
+    "updated": 1784386013
+  },
+  "wieliczka:2359057:1898291": {
+    "lines": {
+      "J1": [
+        "Wieliczka Centrum Dw."
+      ],
+      "R2": [
+        "Wieliczka Centrum Dw."
+      ]
+    },
+    "updated": 1784386021
+  },
+  "wieliczka:2359057:1898306": {
+    "lines": {
+      "J1": [
+        "Janowice Szkoła"
+      ]
+    },
+    "updated": 1784386702
+  },
+  "wieliczka:1832100:1898462": {
+    "lines": {
+      "Z1": [
+        "Wieliczka Centrum Dw."
+      ],
+      "R2": [
+        "Wieliczka Centrum Dw."
+      ]
+    },
+    "updated": 1784386070
+  },
+  "wieliczka:1832100:1898463": {
+    "lines": {
+      "Z1": [
+        "Węgrzce Wielkie Pętla"
+      ],
+      "R2": [
+        "Jankówka Skrzyżowanie"
+      ]
+    },
+    "updated": 1784386077
+  },
+  "krakow:3431": {
+    "lines": {
+      "244": [
+        "Nowy Bieżanów Południe",
+        "Wieliczka Kampus"
+      ],
+      "304": [
+        "Dworzec Główny Zachód",
+        "Wieliczka Kampus"
+      ]
+    },
+    "updated": 1784386082
+  },
+  "mld:621281:669720": {
+    "lines": {
+      "A6": [
+        "Łapanów Rynek"
+      ],
+      "A9": [
+        "Limanowa Zygmunta Augusta"
+      ],
+      "A2": [
+        "Myślenice D.A."
+      ],
+      "A17": [
+        "Dobczyce Witosa (pętla)"
+      ],
+      "A8": [
+        "Dobczyce Witosa (pętla)"
+      ],
+      "A16": [
+        "Myślenice D.A."
+      ]
+    },
+    "updated": 1784386649
+  },
+  "mld:621281:669721": {
+    "lines": {
+      "A6": [
+        "Wieliczka Centrum"
+      ],
+      "A9": [
+        "Wieliczka Centrum"
+      ],
+      "A2": [
+        "Wieliczka Centrum"
+      ],
+      "A17": [
+        "Wieliczka Centrum"
+      ],
+      "A8": [
+        "Wieliczka Centrum"
+      ],
+      "A16": [
+        "Wieliczka Centrum"
+      ]
+    },
+    "updated": 1784386658
+  },
+  "mld:2394120:2490909": {
+    "lines": {
+      "A55": [
+        "Wytrzyszczka"
+      ]
+    },
+    "updated": 1784386949
+  },
+  "wieliczka:1831925:1898269": {
+    "lines": {
+      "J1": [
+        "Wieliczka Centrum Dw."
+      ]
+    },
+    "updated": 1784387279
+  },
+  "wieliczka:2359056:1898264": {
+    "lines": {
+      "J1": [
+        "Wieliczka Centrum Dw."
+      ]
+    },
+    "updated": 1784388791
+  },
+  "wieliczka:2359121:1898459": {
+    "lines": {},
+    "updated": 1784388124
+  },
+  "krakow:1167": {
+    "lines": {
+      "244": [
+        "Nowy Bieżanów Południe",
+        "Wieliczka Kampus"
+      ],
+      "304": [
+        "Dworzec Główny Zachód",
+        "Wieliczka Kampus"
+      ],
+      "274": [
+        "Trąbki P+R"
+      ],
+      "224": [
+        "Wieliczka Kampus"
+      ]
+    },
+    "updated": 1784388791
+  }
+}
