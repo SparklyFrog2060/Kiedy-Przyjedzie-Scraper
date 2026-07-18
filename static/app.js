@@ -205,7 +205,7 @@ function selectStop(stop, fromSchedule = false) {
     if (loadingSig) loadingSig.textContent = currentSystem === 'wieliczka' ? 'Wielicka Spółka Transportowa' : 'MPK Kraków';
     
     fetchDepartures(stop.id);
-    refreshInterval = setInterval(() => fetchDepartures(stop.id, true), 30000);
+    refreshInterval = setInterval(() => fetchDepartures(stop.id, true), 10000);
     startCountdown();
 }
 
@@ -218,15 +218,26 @@ async function fetchDepartures(stopId, isBg = false) {
         const res = await fetch(url);
         const data = await res.json();
         renderDepartures(data.departures);
-        secondsLeft = 30;
+        secondsLeft = 10;
     } catch (err) { showError("Błąd połączenia z API."); }
     finally { loadingSkeleton.style.display = 'none'; spinner.style.display = 'none'; }
 }
 
 function getLineColor(line) {
     const l = line.toUpperCase();
-    if (l === 'J1' || l === 'R2' || l === 'G4') return "#05f234";
-    return "#3b82f6"; // Domyślny niebieski
+    const wieliczkaLines = ['J1', 'R2', 'G4', 'B2', 'G3', 'Z1', 'W2', 'D2'];
+    if (wieliczkaLines.includes(l)) return "#05f234";
+    return "#3b82f6"; // MPK Kraków – niebieski
+}
+
+
+function renderVehicleAttrs(attrs) {
+    if (!attrs || !attrs.length) return '';
+    const tags = [];
+    if (attrs.includes('ac')) tags.push('<span class="attr-badge">Klimatyzacja</span>');
+    if (attrs.includes('card_payment')) tags.push('<span class="attr-badge">Karta</span>');
+    if (attrs.includes('cash_payment')) tags.push('<span class="attr-badge">Gotówka</span>');
+    return tags.join('');
 }
 
 function renderDepartures(deps) {
@@ -237,27 +248,36 @@ function renderDepartures(deps) {
     }
 
     deps.forEach(d => {
-        const isAtStop = d.timeRaw.includes('0 min') || d.timeRaw.toLowerCase().includes('odjeżdża');
+        const isAtStop = d.timeRaw.toLowerCase().includes('odjeżdża');
         const isHighlighted = currentHighlightLine && d.line.toLowerCase() === currentHighlightLine.toLowerCase();
+        const isCanceled = d.canceled;
+        const isEstimated = d.is_estimated;
         
         // Sprawdzamy czy linia ma u nas rozkład
         const knownLines = ['J1', 'R2', 'G4', 'B2'];
-        // Tylko dla linii, dla których mamy rozkłady (Wieliczka).
-        // Reszta linii (w tym potencjalne MPK) nie powinna otwierać rozkładu.
         const isKnown = knownLines.includes(d.line.toUpperCase());
 
+        const vehicleIcon = null; // usunięto
+        const attrHtml = renderVehicleAttrs(d.vehicle_attributes);
+
         const row = document.createElement('div');
-        row.className = `departure-row ${isHighlighted ? 'highlight-row' : ''}`;
+        row.className = `departure-row ${isHighlighted ? 'highlight-row' : ''} ${isCanceled ? 'canceled-row' : ''}`;
         row.innerHTML = `
             <div class="col-line">
                 <span class="line-badge small ${isKnown ? 'clickable-badge' : ''}" 
-                      style="background: ${getLineColor(d.line)}; color: #000;"
-                      ${isKnown ? `onclick="selectLine('${d.line}')"` : ''}>
+                      style="background: ${isCanceled ? '#ef4444' : getLineColor(d.line)}; color: #000;"
+                      ${isKnown && !isCanceled ? `onclick="selectLine('${d.line}')"` : ''}>
                     ${d.line}
                 </span>
             </div>
-            <div class="col-dir">${d.direction}</div>
-            <div class="col-time ${isAtStop ? 'at-stop' : ''}">${d.timeRaw}</div>
+            <div class="col-dir">
+                <span class="dir-name ${isCanceled ? 'dir-canceled' : ''}">${d.direction}</span>
+                <span class="vehicle-attrs">${attrHtml}</span>
+            </div>
+            <div class="col-time-wrap">
+                <div class="col-time ${isAtStop ? 'at-stop' : ''} ${isCanceled ? 'time-canceled' : ''}">${isCanceled ? 'ODWOŁANY' : d.timeRaw}</div>
+                ${currentSystem === 'wieliczka' && !isEstimated && !isCanceled ? '<span class="no-gps-badge" title="Brak połączenia z pojazdem – czas rozkładowy">Brak GPS</span>' : ''}
+            </div>
         `;
         departuresList.appendChild(row);
     });
@@ -278,11 +298,11 @@ document.querySelectorAll('.back-btn').forEach(btn => {
 });
 
 function startCountdown() {
-    secondsLeft = 30;
+    secondsLeft = 10;
     if(countdownInterval) clearInterval(countdownInterval);
     countdownInterval = setInterval(() => {
         secondsLeft--;
-        if(secondsLeft <= 0) secondsLeft = 30;
+        if(secondsLeft <= 0) secondsLeft = 10;
         countdownEl.textContent = `${secondsLeft}s`;
     }, 1000);
 }

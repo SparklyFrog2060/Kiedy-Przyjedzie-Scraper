@@ -1,18 +1,61 @@
 import os
 import json
 import asyncio
+import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from typing import List, Optional
-from playwright.async_api import async_playwright
 from krakow_mpk import get_mpk_stops, get_mpk_departures
 
-app = FastAPI(title="Kiedy Przyjedzie API")
+# Cache loaded stops
+wieliczka_stops_cache = None
 
-BASE_URL = "https://wieliczka.kiedyprzyjedzie.pl"
-STOPS_FILE = "stops.json"
+def get_wieliczka_stops():
+    global wieliczka_stops_cache
+    if wieliczka_stops_cache is not None:
+        return wieliczka_stops_cache
+
+    file_path = "wieliczka_bus_stops.json"
+    if not os.path.exists(file_path):
+        return []
+
+    try:
+        with open(file_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        
+        raw_stops = data.get("stops", [])
+        stops_dict = {}
+        for stop in raw_stops:
+            if not isinstance(stop, list) or len(stop) < 3:
+                continue
+            stop_id = stop[0]
+            simplified_id = stop[1]
+            name = stop[2]
+            
+            if name not in stops_dict:
+                stops_dict[name] = []
+            
+            stops_dict[name].append({
+                "stopId": str(stop_id),
+                "label": f"ID: {simplified_id}"
+            })
+            
+        formatted_stops = []
+        for name, variants in stops_dict.items():
+            formatted_stops.append({
+                "name": name,
+                "variants": variants
+            })
+            
+        wieliczka_stops_cache = formatted_stops
+        return wieliczka_stops_cache
+    except Exception as e:
+        print(f"Error loading Wieliczka stops: {e}")
+        return []
+
+app = FastAPI(title="Kiedy Przyjedzie API")
 
 # Endpoint podający index.html z podfolderu 'static'
 @app.get("/")
@@ -20,22 +63,69 @@ def read_root():
     return FileResponse(os.path.join("static", "index.html"))
 
 @app.get("/api/stops")
-async def get_stops():
-    """Zwraca listę wszystkich przystanków."""
-    if os.path.exists(STOPS_FILE):
-        with open(STOPS_FILE, "r", encoding="utf-8") as f:
-            data = json.load(f)
-            return data
-    return {"stops": []}
+def api_get_stops():
+    stops = get_wieliczka_stops()
+    return {"stops": stops}
 
-@app.get("/api/line/{line_id}")
-async def get_line_schedule(line_id: str):
-    """Zwraca statyczny rozkład jazdy dla danej linii."""
-    filename = f"line_{line_id.lower()}.json"
-    if os.path.exists(filename):
-        with open(filename, "r", encoding="utf-8") as f:
-            return json.load(f)
-    raise HTTPException(status_code=404, detail=f"Rozkład dla linii {line_id} nie został odnaleziony.")
+@app.get("/api/departures/{stop_id:path}")
+async def api_get_departures(stop_id: str):
+    """Pobiera odjazdy z API wieliczka.kiedyprzyjedzie.pl"""
+    url = f"https://wieliczka.kiedyprzyjedzie.pl/api/departures/{stop_id}"
+    
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Accept": "application/json",
+    }
+    
+    deps = []
+    stop_name = "Przystanek Wieliczka"
+    
+    try:
+        async with httpx.AsyncClient(verify=False, timeout=10) as client:
+            r = await client.get(url, headers=headers)
+            if r.status_code == 200:
+                data = r.json()
+                stop_name = data.get("station_name", stop_name)
+                directions_map = data.get("directions", {})
+                rows = data.get("rows", [])
+                
+                for row in rows:
+                    line = row.get("line_name", "")
+                    if not line:
+                        continue
+                    
+                    # Mapuj direction_id na nazwę kierunku
+                    direction_id = str(row.get("direction_id", ""))
+                    direction = directions_map.get(direction_id, "")
+                    
+                    # Czas: at_stop → "Odjeżdża", inaczej pole "time"
+                    if row.get("at_stop"):
+                        time_raw = "Odjeżdża"
+                    else:
+                        time_raw = row.get("time", "")
+                    
+                    deps.append({
+                        "line": line,
+                        "direction": direction,
+                        "timeRaw": time_raw,
+                        "type": "wieliczka",
+                        "canceled": row.get("canceled", False),
+                        "is_estimated": row.get("is_estimated", False),
+                        "vehicle_type": row.get("vehicle_type", 0),
+                        "vehicle_attributes": row.get("vehicle_attributes", []),
+                        "platform": row.get("platform", ""),
+                    })
+            else:
+                print(f"Wieliczka departures API error: status {r.status_code} for stop {stop_id}")
+    except Exception as e:
+        print(f"Error fetching Wieliczka departures for stop {stop_id}: {e}")
+    
+    return {
+        "success": True,
+        "stop_id": stop_id,
+        "stop_name": stop_name,
+        "departures": deps,
+    }
 
 @app.get("/api/mpk/stops")
 async def api_get_mpk_stops():
@@ -52,43 +142,6 @@ async def api_get_mpk_departures(stop_id: str):
         "departures": deps
     }
 
-@app.get("/api/departures/{stop_id}")
-async def get_departures(stop_id: str):
-    """Pobiera odjazdy bezpośrednio z API Wieliczki (bez przeglądarki)."""
-    import httpx
-    
-    # Ukryty endpoint API, z którego korzysta strona Wieliczki
-    api_url = f"https://wieliczka.kiedyprzyjedzie.pl/api/stops/{stop_id}/departures"
-    
-    try:
-        async with httpx.AsyncClient() as client:
-            # Udajemy przeglądarkę, żeby nas nie zablokowali
-            headers = {"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X)"}
-            response = await client.get(api_url, headers=headers, timeout=10.0)
-            
-            if response.status_code != 200:
-                raise HTTPException(status_code=response.status_code, detail="Błąd API Wieliczki")
-            
-            data = response.json()
-            
-            # Mapujemy dane z JSONa na Twój format
-            departures = []
-            for dep in data.get("departures", []):
-                departures.append({
-                    "line": dep.get("line_name"),
-                    "direction": dep.get("direction"),
-                    "timeRaw": dep.get("time_text") # Np. "5 min" lub "12:30"
-                })
-                
-            return {
-                "success": True,
-                "stop_id": stop_id,
-                "stop_name": data.get("stop_name", "Przystanek"),
-                "departures": departures
-            }
-            
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Błąd połączenia: {str(e)}")
 
 # Zamontowanie podfolderu static tak, żeby zaciągał pliki CSS/JS
 app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -97,3 +150,4 @@ if __name__ == "__main__":
     import uvicorn
     # Odpalamy serwer, jeśli user wywoła `python server.py` bez terminalowego polecenia uvicorn
     uvicorn.run("server:app", host="127.0.0.1", port=8000, reload=True)
+

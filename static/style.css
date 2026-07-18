@@ -567,13 +567,74 @@ body {
     border-bottom: none;
 }
 
-.col-line { width: 20%; font-weight: 800; font-size: 1.2rem; color: var(--accent); }
-.col-dir { width: 55%; font-weight: 600; font-size: 1.1rem; }
-.col-time { width: 25%; text-align: right; font-weight: 700; font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; }
+.col-line { width: 18%; font-weight: 800; font-size: 1.2rem; color: var(--accent); display: flex; align-items: center; gap: 0.4rem; }
+.col-dir { width: 55%; font-weight: 600; font-size: 1.05rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.col-time { font-weight: 700; font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; }
+.col-time-wrap { width: 27%; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 0.15rem; }
+
+.vehicle-icon {
+    font-size: 0.6rem;
+    font-weight: 800;
+    font-family: 'Space Grotesk', monospace;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    padding: 0.1rem 0.3rem;
+}
+
+.vehicle-attrs { display: flex; gap: 0.25rem; flex-wrap: wrap; margin-top: 0.1rem; }
+.attr-badge {
+    font-size: 0.55rem;
+    font-weight: 700;
+    font-family: 'Space Grotesk', monospace;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 3px;
+    padding: 0.05rem 0.3rem;
+    text-transform: uppercase;
+}
+
+.dir-name { display: block; }
+.dir-canceled { text-decoration: line-through; opacity: 0.5; }
+
+.canceled-row {
+    opacity: 0.65;
+    border-left: 4px solid var(--danger) !important;
+    background: rgba(239, 68, 68, 0.05) !important;
+}
+
+.time-canceled {
+    color: var(--danger) !important;
+    font-size: 0.9rem;
+}
+
+.no-gps-badge {
+    font-size: 0.55rem;
+    font-weight: 700;
+    font-family: 'Space Grotesk', monospace;
+    letter-spacing: 0.04em;
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 3px;
+    padding: 0.05rem 0.35rem;
+    text-transform: uppercase;
+}
 
 .time-imminent {
     color: var(--danger);
     text-shadow: 0 0 10px var(--danger-glow);
+}
+
+.at-stop {
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent-glow);
+    animation: blink 0.8s infinite;
+    font-size: 0.9rem;
 }
 
 .empty-state-row {
@@ -582,7 +643,6 @@ body {
     color: var(--text-secondary);
 }
 
-/* Skeleton loader */
 .skeleton-container {
     padding: 1rem 0;
 }
