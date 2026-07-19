@@ -21,9 +21,20 @@ const dirToggle = document.getElementById('dirToggle');
 const viewLineBadge = document.getElementById('viewLineBadge');
 const viewLineName = document.getElementById('viewLineName');
 
+const stopViewTabs = document.getElementById('stopViewTabs');
+const livePanel = document.getElementById('livePanel');
+const schedulePanel = document.getElementById('schedulePanel');
+const scheduleList = document.getElementById('scheduleList');
+const scheduleDayTabs = document.getElementById('scheduleDayTabs');
+const bottomDock = document.getElementById('bottomDock');
+const mapView = document.getElementById('mapView');
+
+const SCHEDULE_SYSTEMS = ['wieliczka', 'mld'];
+
 let unifiedStops = [];
 let currentSystem = 'wieliczka';
 let currentStop = null;
+let currentScheduleDay = 'weekday';
 let currentLineData = null;
 let currentDirectionIdx = 0;
 let currentHighlightLine = null;
@@ -98,13 +109,17 @@ async function fetchFavoritePreview(stop, target) {
             target.textContent = 'Brak najbliższych kursów';
             return;
         }
-        target.innerHTML = deps.map(d => `<span class="favorite-time-pill">${d.line} ${d.timeRaw}</span>`).join(' ');
+        target.innerHTML = deps.map(d => {
+            const direction = d.direction ? ` ${d.direction}` : '';
+            return `<span class="favorite-time-pill">${d.line}${direction} ${d.timeRaw}</span>`;
+        }).join(' ');
     } catch (err) {
         target.textContent = 'Błąd pobierania kursów';
     }
 }
 
 function renderFavoriteTile(favorite) {
+    const supportsSchedule = SCHEDULE_SYSTEMS.includes(favorite.system);
     const card = document.createElement('article');
     card.className = 'favorite-card';
     card.innerHTML = `
@@ -116,18 +131,38 @@ function renderFavoriteTile(favorite) {
             <button type="button" class="favorite-remove-btn" title="Usuń z ulubionych">✕</button>
         </div>
         <div class="favorite-times">Ładowanie kursów...</div>
+        <div class="favorite-actions">
+            <button type="button" class="fav-btn live-btn">LIVE</button>
+            ${supportsSchedule ? '<button type="button" class="fav-btn schedule-btn">Rozkład</button>' : ''}
+        </div>
     `;
 
     const removeBtn = card.querySelector('.favorite-remove-btn');
     const timesEl = card.querySelector('.favorite-times');
+    const liveBtn = card.querySelector('.live-btn');
+    const scheduleBtn = card.querySelector('.schedule-btn');
 
     removeBtn.addEventListener('click', (evt) => {
         evt.stopPropagation();
         removeFavorite(favorite.id, favorite.system);
     });
 
+    if (liveBtn) {
+        liveBtn.addEventListener('click', (evt) => {
+            evt.stopPropagation();
+            selectStop({ id: favorite.id, name: favorite.name, system: favorite.system }, false, 'live');
+        });
+    }
+
+    if (scheduleBtn) {
+        scheduleBtn.addEventListener('click', (evt) => {
+            evt.stopPropagation();
+            selectStop({ id: favorite.id, name: favorite.name, system: favorite.system }, false, 'schedule');
+        });
+    }
+
     card.addEventListener('click', () => {
-        selectStop({ id: favorite.id, name: favorite.name, system: favorite.system }, false);
+        selectStop({ id: favorite.id, name: favorite.name, system: favorite.system }, false, 'live');
     });
 
     card.dataset.stopId = favorite.id;
@@ -329,6 +364,33 @@ function expandSearchResults() {
     searchResults.classList.remove('collapsed');
 }
 
+function setDockView(tab) {
+    if (!bottomDock) return;
+    bottomDock.querySelectorAll('.dock-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.dock === tab);
+    });
+
+    if (tab === 'mapa') {
+        hideAllViews();
+        if (mapView) mapView.style.display = 'block';
+        return;
+    }
+
+    if (mapView) mapView.style.display = 'none';
+    if (currentLineData) {
+        hideAllViews();
+        lineView.style.display = 'block';
+        return;
+    }
+    if (currentStop) {
+        hideAllViews();
+        departuresBoard.style.display = 'block';
+        return;
+    }
+    hideAllViews();
+    welcomeState.style.display = 'block';
+}
+
 async function fetchStopLines(system, stopId) {
     const res = await fetch(`/api/stop-lines/${system}/${encodeURIComponent(stopId)}`);
     if (!res.ok) throw new Error('Stop lines fetch failed');
@@ -400,7 +462,7 @@ function renderLineSchedule() {
     });
 }
 
-function selectStop(stop, fromSchedule = false) {
+function selectStop(stop, fromSchedule = false, targetTab = 'live') {
     if (fromSchedule) {
         currentSystem = 'wieliczka';
     } else if (stop && stop.system) {
@@ -439,112 +501,168 @@ function selectStop(stop, fromSchedule = false) {
             loadingSig.textContent = 'Małopolskie Dowozowe';
         }
     }
-    
-    fetchDepartures(stop.id);
-    refreshInterval = setInterval(() => fetchDepartures(stop.id, true), 10000);
+
+    updateStopViewTabs();
+    setActiveStopTab(targetTab);
+    if (targetTab === 'live') {
+        fetchDepartures(stop.id);
+        refreshInterval = setInterval(() => fetchDepartures(stop.id, true), 10000);
+    }
     startCountdown();
 }
-// --- Timetable feature: wklej poniżej funkcji selectStop() ---
 
-let timetableOpen = false;
-
-// Initialize timetable date when selecting stop
-// (selectStop już ustawia datę — jeśli w twoim pliku nie ma, można ustawić tu)
-
-// Timetable UI handlers
-document.addEventListener('DOMContentLoaded', () => {
-    const toggle = document.getElementById('timetableToggle');
-    const panel = document.getElementById('timetablePanel');
-    const dateEl = document.getElementById('timetableDate');
-    const refreshBtn = document.getElementById('refreshDirections');
-
-    if (toggle && panel) {
-        toggle.addEventListener('click', async () => {
-            if (!currentStop) return showError('Wybierz najpierw przystanek.');
-            timetableOpen = !timetableOpen;
-            panel.style.display = timetableOpen ? 'block' : 'none';
-            if (timetableOpen) {
-                // fetch available directions/lines for this stop
-                const date = (dateEl && dateEl.value) ? dateEl.value : new Date().toISOString().slice(0,10);
-                await loadDirectionsForStop(currentStop.id, date);
-            }
-        });
-    }
-
-    if (refreshBtn) {
-        refreshBtn.addEventListener('click', async () => {
-            if (!currentStop) return showError('Wybierz przystanek.');
-            const date = (dateEl && dateEl.value) ? dateEl.value : new Date().toISOString().slice(0,10);
-            await loadDirectionsForStop(currentStop.id, date);
-        });
-    }
-});
-
-async function loadDirectionsForStop(stopId, date) {
-    const linesContainer = document.getElementById('timetableLines');
-    const result = document.getElementById('timetableResult');
-    linesContainer.innerHTML = 'Ładowanie...';
-    result.innerHTML = '';
-    try {
-        const res = await fetch(`/api/wieliczka/directions/${encodeURIComponent(stopId)}?date=${encodeURIComponent(date)}`);
-        if (!res.ok) throw new Error('Nie można pobrać kierunków');
-        const data = await res.json();
-        const dirs = data.directions || [];
-        linesContainer.innerHTML = '';
-        if (!dirs.length) linesContainer.textContent = 'Brak dostępnych linii.';
-        dirs.forEach(d => {
-            const btn = document.createElement('button');
-            btn.className = 'line-pill-small';
-            btn.textContent = d.line + (d.direction ? ` → ${d.direction}` : '');
-            // NOTE: external API uses line codes for timetable; if you have mapping, set btn.dataset.lineCode appropriately
-            btn.dataset.lineCode = d.line;
-            btn.addEventListener('click', async () => {
-                await loadTimetable(stopId, btn.dataset.lineCode, date);
-            });
-            linesContainer.appendChild(btn);
-        });
-    } catch (e) {
-        linesContainer.textContent = 'Błąd ładowania kierunków.';
+function updateStopViewTabs() {
+    if (!stopViewTabs) return;
+    const supportsSchedule = SCHEDULE_SYSTEMS.includes(currentSystem);
+    stopViewTabs.style.display = supportsSchedule ? 'flex' : 'none';
+    if (!supportsSchedule) {
+        if (schedulePanel) schedulePanel.style.display = 'none';
+        if (livePanel) livePanel.style.display = 'block';
     }
 }
 
-async function loadTimetable(stopId, lineCode, date) {
-    const result = document.getElementById('timetableResult');
-    result.innerHTML = 'Ładowanie rozkładu...';
+function setActiveStopTab(tab) {
+    if (!stopViewTabs) return;
+    stopViewTabs.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+    });
+    if (tab === 'schedule') {
+        if (livePanel) livePanel.style.display = 'none';
+        if (schedulePanel) schedulePanel.style.display = 'block';
+        loadStopSchedule();
+    } else {
+        if (schedulePanel) schedulePanel.style.display = 'none';
+        if (livePanel) livePanel.style.display = 'block';
+    }
+}
+
+async function loadStopSchedule() {
+    if (!currentStop) return;
+    if (!scheduleList) return;
+    scheduleList.innerHTML = '<div class="empty-state-row">Ładowanie rozkładu...</div>';
     try {
-        const res = await fetch(`/api/wieliczka/timetable/${encodeURIComponent(stopId)}/${encodeURIComponent(lineCode)}?date=${encodeURIComponent(date)}`);
-        if (!res.ok) throw new Error('Nie można pobrać rozkładu');
+        const url = `/api/schedule/${currentSystem}/${encodeURIComponent(currentStop.id)}?day=${encodeURIComponent(currentScheduleDay)}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Błąd pobierania rozkładu');
         const data = await res.json();
-        const deps = data.departures || [];
-        if (!deps.length) {
-            result.innerHTML = '<div class="empty-state-row">Brak kursów w tym dniu.</div>';
-            return;
+        renderStopSchedule(data);
+    } catch (err) {
+        scheduleList.innerHTML = `<div class="empty-state-row">Błąd pobierania rozkładu.</div>`;
+    }
+}
+
+function setScheduleDayButtonVisibility(showSaturday, showSunday) {
+    if (!scheduleDayTabs) return;
+    const saturdayBtn = scheduleDayTabs.querySelector('[data-day="saturday"]');
+    const sundayBtn = scheduleDayTabs.querySelector('[data-day="sunday"]');
+
+    if (saturdayBtn) {
+        saturdayBtn.style.display = showSaturday ? 'inline-flex' : 'none';
+    }
+    if (sundayBtn) {
+        sundayBtn.style.display = showSunday ? 'inline-flex' : 'none';
+    }
+
+    if (!showSunday && currentScheduleDay === 'sunday') {
+        currentScheduleDay = 'weekday';
+    }
+    if (!showSaturday && currentScheduleDay === 'saturday') {
+        currentScheduleDay = 'weekday';
+    }
+
+    scheduleDayTabs.querySelectorAll('.schedule-day-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.day === currentScheduleDay);
+    });
+}
+
+function updateScheduleDayTabsForWieliczka(departures) {
+    if (!scheduleDayTabs) return;
+    const lines = departures.map(dep => (dep.line || '').toUpperCase().trim()).filter(Boolean);
+    const hasSpecialSunday = lines.some(line => ['J1', 'Z1'].includes(line));
+    const hasSaturdayAllowed = lines.some(line => !['L1', 'P1'].includes(line));
+    setScheduleDayButtonVisibility(hasSaturdayAllowed, hasSpecialSunday);
+}
+
+function renderStopSchedule(data) {
+    scheduleList.innerHTML = '';
+    const departures = data.departures || [];
+    const scheduleHeaderNote = document.querySelector('.schedule-header p');
+    if (scheduleHeaderNote) {
+        scheduleHeaderNote.textContent = data.day_label
+            ? `Wybrano: ${data.day_label}`
+            : 'Wybierz dzień tygodnia i sprawdź rozkład.';
+    }
+
+    if (currentSystem === 'wieliczka') {
+        updateScheduleDayTabsForWieliczka(departures);
+    } else {
+        setScheduleDayButtonVisibility(true, true);
+    }
+
+    if (!departures.length) {
+        scheduleList.innerHTML = '<div class="empty-state-row">Brak rozkładu dla tego przystanku.</div>';
+        return;
+    }
+
+    departures.forEach(dep => {
+        const item = document.createElement('div');
+        item.className = 'schedule-group';
+        const times = dep.times || [];
+        let timesHtml = '';
+
+        if (dep.pdf_url) {
+            timesHtml = `<a class="time-pill pdf-link" href="${dep.pdf_url}" target="_blank" rel="noopener">${dep.pdf_name || 'Otwórz rozkład PDF'}</a>`;
+        } else if (times.length) {
+            timesHtml = times.map(time => `<span class="time-pill">${time}</span>`).join('');
+        } else {
+            timesHtml = '<span class="time-pill">Brak godzin</span>';
         }
-        const list = document.createElement('div');
-        list.style.display = 'flex';
-        list.style.flexWrap = 'wrap';
-        list.style.gap = '0.5rem';
-        deps.forEach(d => {
-            const t = secondsToTime(d.departure);
-            const el = document.createElement('div');
-            el.className = 'line-pill-small';
-            el.textContent = t;
-            list.appendChild(el);
-        });
-        result.innerHTML = '';
-        result.appendChild(list);
-    } catch (e) {
-        result.innerHTML = '<div class="empty-state-row">Błąd pobierania rozkładu.</div>';
-    }
+
+        item.innerHTML = `
+            <div class="schedule-group-header">
+                <span class="line-name">${dep.line || '??'}</span>
+                <span class="line-direction">${dep.direction || ''}</span>
+            </div>
+            <div class="schedule-times">${timesHtml}</div>
+        `;
+        scheduleList.appendChild(item);
+    });
 }
 
-function secondsToTime(sec) {
-    const hh = Math.floor(sec/3600);
-    const mm = Math.floor((sec%3600)/60);
-    return `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
+if (stopViewTabs) {
+    stopViewTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        const tab = btn.dataset.tab;
+        if (!tab) return;
+        setActiveStopTab(tab);
+    });
 }
 
-// --- koniec Timetable feature ---
+if (bottomDock) {
+    bottomDock.addEventListener('click', (e) => {
+        const btn = e.target.closest('.dock-btn');
+        if (!btn) return;
+        const tab = btn.dataset.dock;
+        if (!tab) return;
+        setDockView(tab);
+    });
+}
+
+if (scheduleDayTabs) {
+    scheduleDayTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.schedule-day-btn');
+        if (!btn) return;
+        const day = btn.dataset.day;
+        if (!day || day === currentScheduleDay) return;
+        currentScheduleDay = day;
+        scheduleDayTabs.querySelectorAll('.schedule-day-btn').forEach(b => b.classList.toggle('active', b.dataset.day === day));
+        if (schedulePanel && schedulePanel.style.display === 'block') {
+            loadStopSchedule();
+        }
+    });
+}
+
 async function fetchDepartures(stopId, isBg = false) {
     if (!isBg) { departuresList.innerHTML = ''; loadingSkeleton.style.display = 'block'; }
     spinner.style.display = 'block';

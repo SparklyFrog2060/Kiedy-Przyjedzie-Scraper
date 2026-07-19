@@ -23,7 +23,7 @@
         "Brzegi Pętla"
       ]
     },
-    "updated": 1784385982
+    "updated": 1784398018
   },
   "krakow:3380": {
     "lines": {},
@@ -151,7 +151,7 @@
         "Wieliczka Centrum Dw."
       ]
     },
-    "updated": 1784387279
+    "updated": 1784397946
   },
   "wieliczka:2359056:1898264": {
     "lines": {
@@ -159,7 +159,7 @@
         "Wieliczka Centrum Dw."
       ]
     },
-    "updated": 1784388791
+    "updated": 1784399192
   },
   "wieliczka:2359121:1898459": {
     "lines": {},
@@ -176,12 +176,108 @@
         "Wieliczka Kampus"
       ],
       "274": [
+        "Nowy Bieżanów Południe",
         "Trąbki P+R"
       ],
       "224": [
         "Wieliczka Kampus"
       ]
     },
-    "updated": 1784388791
+    "updated": 1784399192
+  },
+  "mld:621282:669722": {
+    "lines": {
+      "A9": [
+        "Limanowa Zygmunta Augusta"
+      ],
+      "A6": [
+        "Łapanów Rynek"
+      ],
+      "A2": [
+        "Myślenice D.A."
+      ],
+      "A17": [
+        "Dobczyce Witosa (pętla)"
+      ],
+      "A18": [
+        "Niepołomice Dworzec"
+      ],
+      "A8": [
+        "Dobczyce Witosa (pętla)"
+      ],
+      "A16": [
+        "Myślenice D.A."
+      ]
+    },
+    "updated": 1784389967
+  },
+  "krakow:682": {
+    "lines": {
+      "244": [
+        "Nowy Bieżanów Południe",
+        "Wieliczka Kampus"
+      ],
+      "173": [
+        "Azory",
+        "Nowy Bieżanów Południe"
+      ],
+      "144": [
+        "Prądnik Biały",
+        "Rżąka"
+      ],
+      "304": [
+        "Dworzec Główny Zachód",
+        "Wieliczka Kampus"
+      ],
+      "503": [
+        "Górka Narodowa P+R",
+        "Nowy Bieżanów Południe"
+      ],
+      "513": [
+        "Miejskie Centrum Opieki",
+        "Prądnik Biały Zachód"
+      ],
+      "195": [
+        "Mały Płaszów P+R"
+      ],
+      "301": [
+        "Niepołomice Dworzec"
+      ],
+      "224": [
+        "Centrum JP II"
+      ],
+      "204": [
+        "Wieliczka Kampus"
+      ]
+    },
+    "updated": 1784389910
+  },
+  "wieliczka:1831994:1898361": {
+    "lines": {},
+    "updated": 1784398037
+  },
+  "wieliczka:1831995:1898502": {
+    "lines": {},
+    "updated": 1784398219
+  },
+  "wieliczka:2359082:1898561": {
+    "lines": {},
+    "updated": 1784398229
+  },
+  "krakow:3146": {
+    "lines": {
+      "254": [
+        "Borek Fałęcki"
+      ]
+    },
+    "updated": 1784398250
+  },
+  "mld:621260:669682": {
+    "lines": {
+      "A2": [
+        "Myślenice D.A."
+      ]
+    },
+    "updated": 1784398872
   }
 }

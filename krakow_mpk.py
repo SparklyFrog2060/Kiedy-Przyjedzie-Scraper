@@ -61,11 +61,15 @@ async def get_mpk_stops():
                 data = r.json()
                 if "stops" in data:
                     for s in data["stops"]:
-                        stops.append({
+                        variant = {
                             "id": s["shortName"], # MPK uses shortName for stop passage lookup
                             "name": s["name"],
-                            "category": s.get("category", "bus")
-                        })
+                            "category": s.get("category", "bus"),
+                        }
+                        if s.get("latitude") is not None and s.get("longitude") is not None:
+                            variant["latitude"] = s["latitude"]
+                            variant["longitude"] = s["longitude"]
+                        stops.append(variant)
         except Exception as e:
             print(f"Error fetching MPK bus stops: {e}")
 
@@ -77,11 +81,15 @@ async def get_mpk_stops():
                 cached = json.load(f)
             for s in cached.get("stops", []):
                 if "shortName" in s and "name" in s:
-                    stops.append({
+                    variant = {
                         "id": s["shortName"],
                         "name": s["name"],
                         "category": s.get("category", "bus"),
-                    })
+                    }
+                    if s.get("latitude") is not None and s.get("longitude") is not None:
+                        variant["latitude"] = s["latitude"]
+                        variant["longitude"] = s["longitude"]
+                    stops.append(variant)
         except Exception as e:
             print(f"Error loading MPK stops cache: {e}")
             

@@ -1,8 +1,10 @@
 import os
 import json
 import asyncio
+import csv
 import httpx
 import time
+from datetime import datetime, date as datetime_date, timedelta
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
@@ -24,6 +26,93 @@ stop_lines_cache: Dict[str, dict] = {}
 
 # Persistent cache file for stop lines (survives restarts)
 STOP_LINES_CACHE_FILE = Path("stop_lines_cache.json")
+
+GTFS_DIR = Path("ald-gtfs")
+gtfs_cache: Dict[str, Optional[List[dict]]] = {
+    "stops": None,
+    "routes": None,
+    "trips": None,
+    "stop_times": None,
+    "calendar": None,
+    "calendar_dates": None,
+}
+
+def _load_gtfs_csv(file_name: str) -> List[dict]:
+    file_path = GTFS_DIR / file_name
+    if not file_path.exists():
+        return []
+    with file_path.open("r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        return [row for row in reader]
+
+def _load_gtfs_data():
+    if gtfs_cache["stops"] is None:
+        gtfs_cache["stops"] = _load_gtfs_csv("stops.txt")
+        gtfs_cache["routes"] = _load_gtfs_csv("routes.txt")
+        gtfs_cache["trips"] = _load_gtfs_csv("trips.txt")
+        gtfs_cache["stop_times"] = _load_gtfs_csv("stop_times.txt")
+        gtfs_cache["calendar"] = _load_gtfs_csv("calendar.txt")
+        gtfs_cache["calendar_dates"] = _load_gtfs_csv("calendar_dates.txt")
+    return gtfs_cache
+
+def _parse_gtfs_date(value: str) -> Optional[datetime_date]:
+    try:
+        return datetime.strptime(value, "%Y%m%d").date()
+    except Exception:
+        return None
+
+def _service_active_on_date(service_id: str, query_date: datetime_date) -> bool:
+    data = _load_gtfs_data()
+    calendar = data["calendar"] or []
+    dates = data["calendar_dates"] or []
+
+    exception_entries = [row for row in dates if row.get("service_id") == service_id]
+    date_key = query_date.strftime("%Y%m%d")
+    for entry in exception_entries:
+        if entry.get("date") == date_key:
+            if entry.get("exception_type") == "1":
+                return True
+            if entry.get("exception_type") == "2":
+                return False
+
+    service = next((row for row in calendar if row.get("service_id") == service_id), None)
+    if not service:
+        return False
+
+    weekday_key = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"][query_date.weekday()]
+    if service.get(weekday_key) != "1":
+        return False
+
+    start_date = _parse_gtfs_date(service.get("start_date", ""))
+    end_date = _parse_gtfs_date(service.get("end_date", ""))
+    if not start_date or not end_date:
+        return False
+
+    return start_date <= query_date <= end_date
+
+def _parse_gtfs_time(value: str) -> int:
+    parts = value.split(":")
+    if len(parts) != 3:
+        return 0
+    hours, minutes, seconds = map(int, parts)
+    return hours * 3600 + minutes * 60 + seconds
+
+
+def _parse_stop_coordinates(stop_data):
+    if not stop_data or len(stop_data) < 5:
+        return None, None
+    try:
+        raw_lon = float(stop_data[3])
+        raw_lat = float(stop_data[4])
+    except Exception:
+        return None, None
+
+    # Wieliczka / MLD files store coords as lon/lat scaled by 1e6.
+    if abs(raw_lon) > 90 or abs(raw_lat) > 90:
+        raw_lon /= 1_000_000
+        raw_lat /= 1_000_000
+    return raw_lat, raw_lon
+
 
 def _load_stop_lines_cache():
     global stop_lines_cache
@@ -79,6 +168,106 @@ def _update_stop_lines(system: str, stop_id: str, rows_with_directions):
         pass
 
 
+def _parse_line_date_from_filename(name: str):
+    match = re.match(r"^([A-Z0-9]+)_(\d{1,2})\.(\d{1,2})\.(\d{4})\.pdf$", name)
+    if not match:
+        return None
+    line, day, month, year = match.groups()
+    try:
+        return datetime(int(year), int(month), int(day)).date()
+    except Exception:
+        return None
+
+
+def _build_wieliczka_pdf_index():
+    path = Path("wieliczka_timetables")
+    if not path.exists() or not path.is_dir():
+        return {}
+
+    index = {}
+    for file in path.glob("*.pdf"):
+        name = file.name
+        prefix = name.split("_")[0]
+        file_date = _parse_line_date_from_filename(name)
+        if prefix not in index or (file_date and index[prefix]["date"] and file_date > index[prefix]["date"]):
+            index[prefix] = {"path": f"/timetables/{name}", "date": file_date, "name": name}
+    return index
+
+
+async def _get_wieliczka_schedule_for_stop(stop_id: str, day: str):
+    key = f"wieliczka:{stop_id}"
+    cache_entry = stop_lines_cache.get(key, {})
+    line_mapping = cache_entry.get("lines", {})
+
+    if not line_mapping:
+        departures_data = await api_get_departures(stop_id)
+        line_mapping = {}
+        rows_for_cache = []
+        for row in departures_data.get("departures", []):
+            line = row.get("line")
+            direction = row.get("direction", "")
+            if not line:
+                continue
+            line_mapping.setdefault(line, set()).add(direction)
+            rows_for_cache.append((line, direction))
+
+        if rows_for_cache:
+            _update_stop_lines("wieliczka", stop_id, rows_for_cache)
+
+    pdf_index = _build_wieliczka_pdf_index()
+    stop_name = None
+    try:
+        stop_name = (await api_get_departures(stop_id)).get("stop_name")
+    except Exception:
+        stop_name = f"Wieliczka {stop_id}"
+
+    schedule = []
+    for line, directions in sorted(line_mapping.items()):
+        for direction in sorted(directions):
+            line_code = line.strip().upper()
+            pdf = pdf_index.get(line_code)
+            schedule.append({
+                "line": line_code,
+                "direction": direction,
+                "times": [],
+                "pdf_url": pdf["path"] if pdf else None,
+                "pdf_name": pdf["name"] if pdf else None,
+                "day": day,
+                "day_label": _get_day_label(day),
+            })
+
+    return {
+        "success": True,
+        "stop_id": stop_id,
+        "stop_name": stop_name or f"Wieliczka {stop_id}",
+        "departures": schedule,
+        "day": day,
+        "day_label": _get_day_label(day),
+    }
+
+
+def _get_representative_date_for_schedule_day(day_key: str) -> datetime_date:
+    today = datetime.now().date()
+    weekday = today.weekday()
+    if day_key == "saturday":
+        offset = (5 - weekday) % 7
+        return today + timedelta(days=offset)
+    if day_key == "sunday":
+        offset = (6 - weekday) % 7
+        return today + timedelta(days=offset)
+    if weekday < 5:
+        return today
+    return today + timedelta(days=(7 - weekday))
+
+
+def _get_day_label(day_key: str) -> str:
+    return {
+        "weekday": "Pn-Pt",
+        "saturday": "Sobota",
+        "sunday": "Niedziela",
+    }.get(day_key, "Pn-Pt")
+
+
 def get_wieliczka_stops():
     global wieliczka_stops_cache
     if wieliczka_stops_cache is not None:
@@ -95,19 +284,23 @@ def get_wieliczka_stops():
         raw_stops = data.get("stops", [])
         stops_dict = {}
         for stop in raw_stops:
-            if not isinstance(stop, list) or len(stop) < 3:
+            if not isinstance(stop, list) or len(stop) < 5:
                 continue
             stop_id = stop[0]
             simplified_id = stop[1]
             name = stop[2]
+            lat, lon = _parse_stop_coordinates(stop)
 
             if name not in stops_dict:
                 stops_dict[name] = []
 
-            stops_dict[name].append({
+            variant = {
                 "stopId": str(stop_id),
                 "label": f"{simplified_id}",
-            })
+            }
+            if lat is not None and lon is not None:
+                variant["location"] = {"lat": lat, "lon": lon}
+            stops_dict[name].append(variant)
 
         formatted_stops = []
         for name, variants in stops_dict.items():
@@ -133,19 +326,23 @@ def get_mld_stops():
         raw_stops = data.get("stops", [])
         stops_dict = {}
         for stop in raw_stops:
-            if not isinstance(stop, list) or len(stop) < 3:
+            if not isinstance(stop, list) or len(stop) < 5:
                 continue
             stop_id = stop[0]
             simplified_id = stop[1]
             name = stop[2]
+            lat, lon = _parse_stop_coordinates(stop)
 
             if name not in stops_dict:
                 stops_dict[name] = []
 
-            stops_dict[name].append({
+            variant = {
                 "stopId": str(stop_id),
                 "label": f"{simplified_id}",
-            })
+            }
+            if lat is not None and lon is not None:
+                variant["location"] = {"lat": lat, "lon": lon}
+            stops_dict[name].append(variant)
 
         formatted_stops = []
         for name, variants in stops_dict.items():
@@ -208,24 +405,30 @@ async def api_unified_stops():
         key = normalize_stop_name(stop["name"])
         if key not in groups:
             groups[key] = {"name": stop["name"], "variants": []}
-        groups[key]["variants"].append({
+        variant = {
             "id": str(stop["id"]),
             "system": "krakow",
             "carrier": "MPK Kraków",
             "label": "",
-        })
+        }
+        if stop.get("latitude") is not None and stop.get("longitude") is not None:
+            variant["location"] = {"lat": stop["latitude"], "lon": stop["longitude"]}
+        groups[key]["variants"].append(variant)
 
     for stop in mld:
         key = normalize_stop_name(stop["name"])
         if key not in groups:
             groups[key] = {"name": stop["name"], "variants": []}
         for v in stop["variants"]:
-            groups[key]["variants"].append({
+            variant = {
                 "id": v["stopId"],
                 "system": "mld",
                 "carrier": "Małopolskie Dowozowe",
                 "label": v["label"],
-            })
+            }
+            if v.get("location"):
+                variant["location"] = v["location"]
+            groups[key]["variants"].append(variant)
 
     sorted_stops = sorted(groups.values(), key=lambda s: s["name"])
     return {"stops": sorted_stops}
@@ -323,6 +526,104 @@ async def api_get_departures(stop_id: str):
         "stop_name": stop_name,
         "departures": deps,
     }
+
+
+def _group_departures_by_line(departures):
+    grouped = {}
+    for row in departures:
+        line = row.get("line", "?")
+        direction = row.get("direction", "")
+        departure = row.get("timeRaw") or row.get("departure_time") or row.get("departure")
+        key = (line, direction)
+        grouped.setdefault(key, []).append(departure)
+
+    schedule = []
+    for (line, direction), times in grouped.items():
+        schedule.append({
+            "line": line,
+            "direction": direction,
+            "times": sorted(times, key=lambda t: _parse_gtfs_time(t) if t and ":" in t else 0),
+        })
+    schedule.sort(key=lambda item: (item["line"], item["direction"]))
+    return schedule
+
+
+def _get_mld_schedule(stop_id: str, date_value: str):
+    data = _load_gtfs_data()
+    stops = data["stops"] or []
+    routes = data["routes"] or []
+    trips = data["trips"] or []
+    stop_times = data["stop_times"] or []
+
+    parts = stop_id.split(":")
+    query_stop_id = parts[-1]
+    stop_info = next((s for s in stops if s.get("stop_id") == query_stop_id), None)
+    stop_name = stop_info.get("stop_name") if stop_info else stop_id
+
+    trip_by_id = {trip["trip_id"]: trip for trip in trips}
+    route_by_id = {route["route_id"]: route for route in routes}
+
+    try:
+        query_date = datetime.strptime(date_value, "%Y-%m-%d").date()
+    except Exception:
+        query_date = datetime.now().date()
+
+    valid_trip_ids = {
+        trip["trip_id"]
+        for trip in trips
+        if trip.get("service_id") and _service_active_on_date(trip["service_id"], query_date)
+    }
+
+    by_line_direction = {}
+    for row in stop_times:
+        if row.get("stop_id") != query_stop_id:
+            continue
+        trip_id = row.get("trip_id")
+        if trip_id not in valid_trip_ids:
+            continue
+        trip = trip_by_id.get(trip_id)
+        if not trip:
+            continue
+
+        route = route_by_id.get(trip.get("route_id", ""), {})
+        line = route.get("route_short_name") or trip.get("route_id")
+        direction = trip.get("trip_headsign", "")
+        departure_time = row.get("departure_time")
+        if not departure_time:
+            departure_time = row.get("arrival_time", "")
+
+        key = (line, direction)
+        by_line_direction.setdefault(key, []).append(departure_time)
+
+    schedule = []
+    for (line, direction), times in by_line_direction.items():
+        sorted_times = sorted(times, key=_parse_gtfs_time)
+        schedule.append({
+            "line": line,
+            "direction": direction,
+            "times": sorted_times,
+        })
+    schedule.sort(key=lambda v: (v["line"], v["direction"]))
+
+    return {
+        "success": True,
+        "stop_id": stop_id,
+        "stop_name": stop_name,
+        "departures": schedule,
+    }
+
+
+@app.get("/api/schedule/{system}/{stop_id:path}")
+async def api_get_schedule(system: str, stop_id: str, day: Optional[str] = None):
+    day_key = day or "weekday"
+    if system == "mld":
+        return _get_mld_schedule(stop_id, day_key)
+    if system == "wieliczka":
+        try:
+            return await _get_wieliczka_schedule_for_stop(stop_id, day_key)
+        except Exception:
+            raise HTTPException(status_code=500, detail="Błąd przy generowaniu rozkładu Wieliczki")
+    raise HTTPException(status_code=404, detail="System nieobsługiwany")
 
 
 # ─────────────────────────────────────────────
@@ -427,6 +728,7 @@ async def api_get_mld_departures(stop_id: str):
 # Static files
 # ─────────────────────────────────────────────
 app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount("/timetables", StaticFiles(directory="wieliczka_timetables"), name="timetables")
 
 if __name__ == "__main__":
     import uvicorn
