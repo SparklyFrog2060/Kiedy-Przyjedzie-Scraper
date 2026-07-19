@@ -194,6 +194,31 @@ def _build_wieliczka_pdf_index():
     return index
 
 
+def _load_wieliczka_timetables():
+    """Load parsed Wieliczka timetables from JSON files."""
+    timetables = {}
+    timetable_dir = Path("wieliczka_timetables")
+    if not timetable_dir.exists() or not timetable_dir.is_dir():
+        return {}
+    for json_path in timetable_dir.glob("*.json"):
+        try:
+            with json_path.open("r", encoding="utf-8") as f:
+                data = json.load(f)
+            # Support both list format [{"linia": "J1", ...}] and object format {"linia": "Z1", ...}
+            if isinstance(data, list) and data:
+                entry = data[0]
+            elif isinstance(data, dict):
+                entry = data
+            else:
+                continue
+            line = entry.get("linia")
+            if line:
+                timetables[line] = entry
+        except Exception:
+            continue
+    return timetables
+
+
 async def _get_wieliczka_schedule_for_stop(stop_id: str, day: str):
     key = f"wieliczka:{stop_id}"
     cache_entry = stop_lines_cache.get(key, {})
@@ -221,15 +246,44 @@ async def _get_wieliczka_schedule_for_stop(stop_id: str, day: str):
     except Exception:
         stop_name = f"Wieliczka {stop_id}"
 
+    # Load parsed timetables from JSON
+    timetables_data = _load_wieliczka_timetables()
+    
+    # Map day key to JSON field
+    day_field_map = {
+        "weekday": "poniedzialek_piatek",
+        "saturday": "soboty",
+        "sunday": "niedziele",
+    }
+    day_field = day_field_map.get(day, "poniedzialek_piatek")
+    
     schedule = []
     for line, directions in sorted(line_mapping.items()):
         for direction in sorted(directions):
             line_code = line.strip().upper()
             pdf = pdf_index.get(line_code)
+            
+            # Try to get times from parsed JSON
+            times = []
+            line_data = timetables_data.get(line_code)
+            if line_data:
+                # Find matching direction in JSON
+                for kierunek in line_data.get("kierunki", []):
+                    # Match direction name (fuzzy match)
+                    if direction.lower() in kierunek.get("nazwa", "").lower() or kierunek.get("nazwa", "").lower() in direction.lower():
+                        # Find the stop that matches current stop_id
+                        for trasa in kierunek.get("trasa", []):
+                            # Get times from this stop
+                            stop_times = trasa.get("odjazdy", {}).get(day_field, [])
+                            if stop_times:
+                                times = stop_times
+                                break
+                        break
+            
             schedule.append({
                 "line": line_code,
                 "direction": direction,
-                "times": [],
+                "times": times,
                 "pdf_url": pdf["path"] if pdf else None,
                 "pdf_name": pdf["name"] if pdf else None,
                 "day": day,
@@ -507,6 +561,9 @@ async def api_get_departures(stop_id: str):
                         "type": "wieliczka",
                         "canceled": row.get("canceled", False),
                         "is_estimated": row.get("is_estimated", False),
+                        "time_diff": row.get("time_diff", 0) or 0,
+                        "static_time": row.get("static_time", "") or "",
+                        "departure_seconds": row.get("departure"),
                         "vehicle_type": row.get("vehicle_type", 0),
                         "vehicle_attributes": row.get("vehicle_attributes", []),
                         "platform": row.get("platform", ""),
@@ -617,7 +674,11 @@ def _get_mld_schedule(stop_id: str, date_value: str):
 async def api_get_schedule(system: str, stop_id: str, day: Optional[str] = None):
     day_key = day or "weekday"
     if system == "mld":
-        return _get_mld_schedule(stop_id, day_key)
+        date_value = _get_representative_date_for_schedule_day(day_key).strftime("%Y-%m-%d")
+        result = _get_mld_schedule(stop_id, date_value)
+        result["day"] = day_key
+        result["day_label"] = _get_day_label(day_key)
+        return result
     if system == "wieliczka":
         try:
             return await _get_wieliczka_schedule_for_stop(stop_id, day_key)
@@ -703,6 +764,9 @@ async def api_get_mld_departures(stop_id: str):
                         "type": "mld",
                         "canceled": row.get("canceled", False),
                         "is_estimated": row.get("is_estimated", False),
+                        "time_diff": row.get("time_diff", 0) or 0,
+                        "static_time": row.get("static_time", "") or "",
+                        "departure_seconds": row.get("departure"),
                         "vehicle_type": row.get("vehicle_type", 0),
                         "vehicle_attributes": row.get("vehicle_attributes", []),
                         "platform": row.get("platform", ""),

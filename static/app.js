@@ -43,9 +43,28 @@ let favoritesRefreshInterval = null;
 let countdownInterval = null;
 let secondsLeft = 30;
 let searchHiddenByLive = false;
+let currentLiveDepartures = [];
+let lastScheduleData = null;
 
 const FAVORITES_KEY = 'wsiadamy_favorites';
 const MAX_FAVORITES = 4;
+
+const DEPARTURES_ICON_SVG = `<svg class="departures-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="M8 4v6"/><path d="M16 4v6"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/></svg>`;
+const SCHEDULE_ICON_SVG = `<svg class="schedule-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>`;
+
+function departuresButtonHtml(label = 'Odjazdy') {
+    return `${DEPARTURES_ICON_SVG}<span>${label}</span>`;
+}
+
+function scheduleButtonHtml(label = 'Rozkład') {
+    return `${SCHEDULE_ICON_SVG}<span>${label}</span>`;
+}
+
+function getDeparturesUrl(stopId, system = currentSystem) {
+    if (system === 'krakow') return `/api/mpk/departures/${stopId}`;
+    if (system === 'mld') return `/api/mld/departures/${encodeURIComponent(stopId)}`;
+    return `/api/departures/${stopId}`;
+}
 
 function getDayKey() {
     const day = new Date().getDay();
@@ -96,11 +115,7 @@ function removeFavorite(stopId, system) {
 async function fetchFavoritePreview(stop, target) {
     target.textContent = 'Ładowanie...';
     try {
-        const url = stop.system === 'krakow'
-            ? `/api/mpk/departures/${stop.id}`
-            : stop.system === 'mld'
-                ? `/api/mld/departures/${encodeURIComponent(stop.id)}`
-                : `/api/departures/${stop.id}`;
+        const url = getDeparturesUrl(stop.id, stop.system);
         const res = await fetch(url);
         if (!res.ok) throw new Error('Błąd API');
         const data = await res.json();
@@ -132,8 +147,8 @@ function renderFavoriteTile(favorite) {
         </div>
         <div class="favorite-times">Ładowanie kursów...</div>
         <div class="favorite-actions">
-            <button type="button" class="fav-btn live-btn">LIVE</button>
-            ${supportsSchedule ? '<button type="button" class="fav-btn schedule-btn">Rozkład</button>' : ''}
+            <button type="button" class="fav-btn live-btn">${departuresButtonHtml()}</button>
+            ${supportsSchedule ? '<button type="button" class="fav-btn schedule-btn">Rozkłady</button>' : ''}
         </div>
     `;
 
@@ -299,7 +314,8 @@ searchInput.addEventListener('input', (e) => {
                             <div class="variant-lines">Ładowanie...</div>
                             <div class="variant-actions">
                                 <button type="button" class="fav-btn">♡</button>
-                                <button type="button" class="check-live-btn">LIVE</button>
+                                <button type="button" class="check-live-btn">${departuresButtonHtml('Odjazdy')}</button>
+                                ${SCHEDULE_SYSTEMS.includes(v.system) ? `<button type="button" class="check-schedule-btn">${scheduleButtonHtml()}</button>` : ''}
                             </div>
                         `;
                         const favBtn = row.querySelector('.fav-btn');
@@ -310,8 +326,15 @@ searchInput.addEventListener('input', (e) => {
                         const liveBtn = row.querySelector('.check-live-btn');
                         liveBtn.addEventListener('click', (evt) => {
                             evt.stopPropagation();
-                            selectStop({ id: v.id, name: group.name, system: v.system }, false);
+                            selectStop({ id: v.id, name: group.name, system: v.system }, false, 'live');
                         });
+                        const scheduleBtn = row.querySelector('.check-schedule-btn');
+                        if (scheduleBtn) {
+                            scheduleBtn.addEventListener('click', (evt) => {
+                                evt.stopPropagation();
+                                selectStop({ id: v.id, name: group.name, system: v.system }, false, 'schedule');
+                            });
+                        }
                         variantsContainer.appendChild(row);
 
                         // Fetch stop-lines lazily
@@ -456,7 +479,7 @@ function renderLineSchedule() {
                 <span class="name">${stop.name}</span>
                 <span class="times">${times.map(t => `<span class="time-pill">${t}</span>`).join('')}</span>
             </div>
-            <button class="check-live-btn" onclick="selectStop({id: '${stop.id}', name: '${stop.name}'}, true)">LIVE</button>
+            <button class="check-live-btn" onclick="selectStop({id: '${stop.id}', name: '${stop.name}'}, true)">${departuresButtonHtml()}</button>
         `;
         lineScheduleList.appendChild(item);
     });
@@ -504,11 +527,158 @@ function selectStop(stop, fromSchedule = false, targetTab = 'live') {
 
     updateStopViewTabs();
     setActiveStopTab(targetTab);
-    if (targetTab === 'live') {
-        fetchDepartures(stop.id);
-        refreshInterval = setInterval(() => fetchDepartures(stop.id, true), 10000);
-    }
     startCountdown();
+}
+
+function normalizeScheduleTime(time) {
+    if (!time || typeof time !== 'string') return null;
+    const parts = time.trim().split(':');
+    if (parts.length < 2) return null;
+    const hours = parseInt(parts[0], 10);
+    const minutes = parseInt(parts[1], 10);
+    if (Number.isNaN(hours) || Number.isNaN(minutes)) return null;
+    return `${String(hours % 24).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+}
+
+function formatDisplayTime(time) {
+    return normalizeScheduleTime(time) || time;
+}
+
+function parseClockToken(value) {
+    if (!value || typeof value !== 'string') return null;
+    const match = value.trim().match(/^(\d{1,2}):(\d{2})/);
+    if (!match) return null;
+    return `${match[1].padStart(2, '0')}:${match[2]}`;
+}
+
+function parseScheduledHHMM(dep, referenceDate = new Date()) {
+    const staticClock = parseClockToken(dep.static_time);
+    if (staticClock) return staticClock;
+
+    const staticMinutes = (dep.static_time || '').trim().match(/^(\d+)\s*min/i);
+    if (staticMinutes) {
+        const scheduled = new Date(referenceDate);
+        scheduled.setMinutes(scheduled.getMinutes() + parseInt(staticMinutes[1], 10));
+        return `${String(scheduled.getHours()).padStart(2, '0')}:${String(scheduled.getMinutes()).padStart(2, '0')}`;
+    }
+
+    if (dep.departure_seconds != null && dep.departure_seconds !== '') {
+        const total = parseInt(dep.departure_seconds, 10);
+        if (!Number.isNaN(total)) {
+            const hours = Math.floor(total / 3600) % 24;
+            const minutes = Math.floor((total % 3600) / 60);
+            return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+        }
+    }
+
+    if (!dep.is_estimated) {
+        return parseClockToken(dep.timeRaw);
+    }
+
+    return null;
+}
+
+function getDelayClass(minutes) {
+    if (minutes <= 0) return null;
+    if (minutes <= 3) return 'delay-low';
+    if (minutes <= 10) return 'delay-mid';
+    return 'delay-high';
+}
+
+function buildDelayLookup(liveDepartures) {
+    const map = new Map();
+    const referenceDate = new Date();
+
+    (liveDepartures || []).forEach(dep => {
+        if (!dep || dep.canceled) return;
+
+        const line = (dep.line || '').trim().toLowerCase();
+        const direction = (dep.direction || '').trim().toLowerCase();
+        const hhmm = parseScheduledHHMM(dep, referenceDate);
+
+        if (!line || !hhmm) return;
+
+        let delay = 0;
+        let className = null;
+
+        if (dep.is_estimated) {
+            delay = parseInt(dep.time_diff, 10);
+            if (Number.isNaN(delay) || delay <= 0) {
+                delay = 0;
+            }
+        }
+
+        // If no GPS delay, try to compute from relative time in timeRaw
+        if (delay <= 0 && dep.timeRaw && !dep.timeRaw.toLowerCase().includes('odjeżdża')) {
+            const match = dep.timeRaw.match(/za\s+(\d+)\s*min/i);
+            if (match) {
+                const minutesUntil = parseInt(match[1], 10);
+                if (!Number.isNaN(minutesUntil) && minutesUntil >= 0) {
+                    // Actual estimated time = now + minutesUntil
+                    const nowMinutes = referenceDate.getHours() * 60 + referenceDate.getMinutes();
+                    const depParts = hhmm.split(':').map(Number);
+                    const scheduledMinutes = depParts[0] * 60 + depParts[1];
+                    delay = (nowMinutes + minutesUntil) - scheduledMinutes;
+                    // Normalize for overnight (if delay is way off, skip)
+                    if (delay > 120 || delay < -60) delay = 0;
+                }
+            }
+        }
+
+        if (delay > 0) {
+            className = getDelayClass(delay);
+            const key = `${line}|${direction}|${hhmm}`;
+            const existing = map.get(key);
+            if (!existing || delay >= existing.delay) {
+                map.set(key, { delay, className });
+            }
+        }
+    });
+
+    return map;
+}
+
+function renderScheduleTimePill(time, line, direction, delayLookup) {
+    const displayTime = formatDisplayTime(time);
+    const hhmm = normalizeScheduleTime(time);
+    const key = `${(line || '').trim().toLowerCase()}|${(direction || '').trim().toLowerCase()}|${hhmm}`;
+    const delayInfo = hhmm ? delayLookup.get(key) : null;
+
+    if (delayInfo && delayInfo.className) {
+        return `<span class="time-pill time-pill-delayed ${delayInfo.className}" title="Opóźnienie +${delayInfo.delay} min">${displayTime}<span class="delay-mark">+${delayInfo.delay} min</span></span>`;
+    }
+
+    return `<span class="time-pill">${displayTime}</span>`;
+}
+
+function startStopRefresh(tab) {
+    if (refreshInterval) clearInterval(refreshInterval);
+    if (!currentStop) return;
+
+    if (tab === 'live') {
+        fetchDepartures(currentStop.id);
+        refreshInterval = setInterval(() => fetchDepartures(currentStop.id, true), 10000);
+        return;
+    }
+
+    if (tab === 'schedule') {
+        loadStopSchedule();
+        refreshInterval = setInterval(() => refreshScheduleLiveData(), 10000);
+    }
+}
+
+async function refreshScheduleLiveData() {
+    if (!currentStop) return;
+    try {
+        const res = await fetch(getDeparturesUrl(currentStop.id, currentSystem));
+        if (!res.ok) throw new Error('Błąd API');
+        const data = await res.json();
+        currentLiveDepartures = data.departures || [];
+        if (lastScheduleData) renderStopSchedule(lastScheduleData);
+        secondsLeft = 10;
+    } catch (err) {
+        console.warn('Nie udało się odświeżyć opóźnień rozkładu:', err);
+    }
 }
 
 function updateStopViewTabs() {
@@ -526,14 +696,18 @@ function setActiveStopTab(tab) {
     stopViewTabs.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
     });
+    const liveIndicator = document.querySelector('#departuresBoard .live-indicator');
+    if (liveIndicator) {
+        liveIndicator.style.display = tab === 'live' ? 'flex' : 'none';
+    }
     if (tab === 'schedule') {
         if (livePanel) livePanel.style.display = 'none';
         if (schedulePanel) schedulePanel.style.display = 'block';
-        loadStopSchedule();
     } else {
         if (schedulePanel) schedulePanel.style.display = 'none';
         if (livePanel) livePanel.style.display = 'block';
     }
+    startStopRefresh(tab);
 }
 
 async function loadStopSchedule() {
@@ -541,11 +715,17 @@ async function loadStopSchedule() {
     if (!scheduleList) return;
     scheduleList.innerHTML = '<div class="empty-state-row">Ładowanie rozkładu...</div>';
     try {
-        const url = `/api/schedule/${currentSystem}/${encodeURIComponent(currentStop.id)}?day=${encodeURIComponent(currentScheduleDay)}`;
-        const res = await fetch(url);
-        if (!res.ok) throw new Error('Błąd pobierania rozkładu');
-        const data = await res.json();
-        renderStopSchedule(data);
+        const scheduleUrl = `/api/schedule/${currentSystem}/${encodeURIComponent(currentStop.id)}?day=${encodeURIComponent(currentScheduleDay)}`;
+        const liveUrl = getDeparturesUrl(currentStop.id, currentSystem);
+        const [scheduleRes, liveRes] = await Promise.all([
+            fetch(scheduleUrl),
+            fetch(liveUrl),
+        ]);
+        if (!scheduleRes.ok) throw new Error('Błąd pobierania rozkładu');
+        const liveData = liveRes.ok ? await liveRes.json() : { departures: [] };
+        currentLiveDepartures = liveData.departures || [];
+        lastScheduleData = await scheduleRes.json();
+        renderStopSchedule(lastScheduleData);
     } catch (err) {
         scheduleList.innerHTML = `<div class="empty-state-row">Błąd pobierania rozkładu.</div>`;
     }
@@ -586,11 +766,16 @@ function updateScheduleDayTabsForWieliczka(departures) {
 function renderStopSchedule(data) {
     scheduleList.innerHTML = '';
     const departures = data.departures || [];
+    const delayLookup = buildDelayLookup(currentLiveDepartures);
     const scheduleHeaderNote = document.querySelector('.schedule-header p');
     if (scheduleHeaderNote) {
-        scheduleHeaderNote.textContent = data.day_label
+        const liveCount = currentLiveDepartures.filter(dep => dep.is_estimated && (dep.time_diff || 0) > 0).length;
+        const baseText = data.day_label
             ? `Wybrano: ${data.day_label}`
             : 'Wybierz dzień tygodnia i sprawdź rozkład.';
+        scheduleHeaderNote.textContent = liveCount
+            ? `${baseText} · Opóźnienia z sekcji Odjazdy (${liveCount} kursów)`
+            : baseText;
     }
 
     if (currentSystem === 'wieliczka') {
@@ -610,10 +795,10 @@ function renderStopSchedule(data) {
         const times = dep.times || [];
         let timesHtml = '';
 
-        if (dep.pdf_url) {
+        if (times.length) {
+            timesHtml = times.map(time => renderScheduleTimePill(time, dep.line, dep.direction, delayLookup)).join('');
+        } else if (dep.pdf_url) {
             timesHtml = `<a class="time-pill pdf-link" href="${dep.pdf_url}" target="_blank" rel="noopener">${dep.pdf_name || 'Otwórz rozkład PDF'}</a>`;
-        } else if (times.length) {
-            timesHtml = times.map(time => `<span class="time-pill">${time}</span>`).join('');
         } else {
             timesHtml = '<span class="time-pill">Brak godzin</span>';
         }
@@ -668,14 +853,13 @@ async function fetchDepartures(stopId, isBg = false) {
     spinner.style.display = 'block';
     
     try {
-        const url = currentSystem === 'krakow'
-            ? `/api/mpk/departures/${stopId}`
-            : currentSystem === 'mld'
-                ? `/api/mld/departures/${encodeURIComponent(stopId)}`
-                : `/api/departures/${stopId}`;
-        const res = await fetch(url);
+        const res = await fetch(getDeparturesUrl(stopId, currentSystem));
         const data = await res.json();
-        renderDepartures(data.departures);
+        currentLiveDepartures = data.departures || [];
+        renderDepartures(currentLiveDepartures);
+        if (schedulePanel && schedulePanel.style.display === 'block' && lastScheduleData) {
+            renderStopSchedule(lastScheduleData);
+        }
         secondsLeft = 10;
     } catch (err) { showError("Błąd połączenia z API."); }
     finally { loadingSkeleton.style.display = 'none'; spinner.style.display = 'none'; }
@@ -716,8 +900,30 @@ function renderDepartures(deps) {
         const knownLines = ['J1', 'R2', 'G4', 'B2'];
         const isKnown = knownLines.includes(d.line.toUpperCase());
 
-        const vehicleIcon = null; // usunięto
         const attrHtml = renderVehicleAttrs(d.vehicle_attributes);
+
+        // Oblicz opóźnienie dla kursów z GPS
+        let delayMinutes = 0;
+        let hasDelay = false;
+        let delayClass = '';
+        if (isEstimated && !isCanceled) {
+            delayMinutes = parseInt(d.time_diff, 10);
+            if (!Number.isNaN(delayMinutes) && delayMinutes > 0) {
+                hasDelay = true;
+                if (delayMinutes <= 3) delayClass = 'delay-low';
+                else if (delayMinutes <= 10) delayClass = 'delay-mid';
+                else delayClass = 'delay-high';
+            }
+        }
+        // Pobierz pierwotny czas rozkładowy dla każdego kursu
+        let plannedTimeStr = null;
+        if (!isCanceled) {
+            if (d.static_time && d.static_time.match(/^\d{1,2}:\d{2}/)) {
+                plannedTimeStr = d.static_time.trim();
+            } else {
+                plannedTimeStr = parseScheduledHHMM(d);
+            }
+        }
 
         const row = document.createElement('div');
         row.className = `departure-row ${isHighlighted ? 'highlight-row' : ''} ${isCanceled ? 'canceled-row' : ''}`;
@@ -734,7 +940,9 @@ function renderDepartures(deps) {
                 <span class="vehicle-attrs">${attrHtml}</span>
             </div>
             <div class="col-time-wrap">
+                ${plannedTimeStr ? `<span class="planned-time ${hasDelay ? 'planned-delayed' : ''}">plan: ${hasDelay ? `<s>${plannedTimeStr}</s>` : plannedTimeStr}</span>` : ''}
                 <div class="col-time ${isAtStop ? 'at-stop' : ''} ${isCanceled ? 'time-canceled' : ''}">${isCanceled ? 'ODWOŁANY' : d.timeRaw}</div>
+                ${hasDelay ? `<span class="delay-badge ${delayClass}">+${delayMinutes} min</span>` : ''}
                 ${currentSystem === 'wieliczka' && !isEstimated && !isCanceled ? '<span class="no-gps-badge" title="Brak połączenia z pojazdem – czas rozkładowy">Brak GPS</span>' : ''}
             </div>
         `;

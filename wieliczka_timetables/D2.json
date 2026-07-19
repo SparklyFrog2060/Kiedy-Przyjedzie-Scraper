@@ -1,0 +1,552 @@
+{
+  "linia": "D2",
+  "waznosc_od": "2026-01-01",
+  "kierunki": [
+    {
+      "nazwa": "Wieliczka Centrum - Dobranowice Szkoła",
+      "trasa": [
+        {
+          "miejscowosc": "Wieliczka",
+          "przystanek": "Wieliczka Centrum Dw.",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:03", "7:05", "8:00", "8:55", "9:50", "11:15", "12:10", "13:25", "14:30", "16:17", "18:09"],
+            "soboty": ["7:35", "11:41", "16:11"]
+          }
+        },
+        {
+          "miejscowosc": "Wieliczka",
+          "przystanek": "Wieliczka Mickiewicza (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:04", "7:06", "8:01", "8:56", "9:51", "11:16", "12:11", "13:26", "14:31", "16:18", "18:10"],
+            "soboty": ["7:36", "11:42", "16:12"]
+          }
+        },
+        {
+          "miejscowosc": "Wieliczka",
+          "przystanek": "Wieliczka Cmentarz (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:08", "7:10", "8:05", "9:00", "9:55", "11:20", "12:15", "13:30", "14:35", "16:22", "18:14"],
+            "soboty": ["7:40", "11:46", "16:16"]
+          }
+        },
+        {
+          "miejscowosc": "Wieliczka",
+          "przystanek": "Wieliczka Asnyka (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:10", "7:12", "8:07", "9:02", "9:57", "11:22", "12:17", "13:32", "14:37", "16:24", "18:16"],
+            "soboty": ["7:42", "11:48", "16:18"]
+          }
+        },
+        {
+          "miejscowosc": "Wieliczka",
+          "przystanek": "Wieliczka Pod Baranem (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:13", "7:15", "8:10", "9:05", "10:00", "11:25", "12:20", "13:35", "14:40", "16:27", "18:19"],
+            "soboty": ["7:45", "11:51", "16:21"]
+          }
+        },
+        {
+          "miejscowosc": "Rożnowa",
+          "przystanek": "Pawlikowice Rożnowa (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:15", "7:17", "8:12", "9:07", "10:02", "11:27", "12:22", "13:37", "14:42", "16:29", "18:21"],
+            "soboty": ["7:47", "11:53", "16:23"]
+          }
+        },
+        {
+          "miejscowosc": "Pawlikowice",
+          "przystanek": "Pawlikowice Taszyce (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:16", "7:18", "8:13", "9:08", "10:03", "11:28", "12:23", "13:38", "14:43", "16:30", "18:22"],
+            "soboty": ["7:48", "11:54", "16:24"]
+          }
+        },
+        {
+          "miejscowosc": "Pawlikowice",
+          "przystanek": "Pawlikowice (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:18", "7:20", "8:15", "9:10", "10:05", "11:30", "12:25", "13:40", "14:45", "16:32", "18:24"],
+            "soboty": ["7:50", "11:56", "16:26"]
+          }
+        },
+        {
+          "miejscowosc": "Pawlikowice",
+          "przystanek": "Pawlikowice Skrzyżowanie (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:18", "7:20", "8:15", "9:10", "10:05", "11:30", "12:25", "13:40", "14:45", "16:32", "18:24"],
+            "soboty": ["7:50", "11:56", "16:26"]
+          }
+        },
+        {
+          "miejscowosc": "Pawlikowice",
+          "przystanek": "Pawlikowice Krzyż (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:20", "7:22", "8:17", "9:12", "10:07", "11:32", "12:27", "13:42", "14:47", "16:34", "18:26"],
+            "soboty": ["7:52", "11:58", "16:28"]
+          }
+        },
+        {
+          "miejscowosc": "Pawlikowice",
+          "przystanek": "Pawlikowice Cmentarz (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:21", "7:23", "8:18", "9:13", "10:08", "11:33", "12:28", "13:43", "14:48", "16:35", "18:27"],
+            "soboty": ["7:53", "11:59", "16:29"]
+          }
+        },
+        {
+          "miejscowosc": "Mietniów",
+          "przystanek": "Mietniów Pawlikowice (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:23", "7:25", "8:20", "9:15", "10:10", "11:35", "12:30", "13:45", "14:50", "16:37", "18:29"],
+            "soboty": ["7:55", "12:01", "16:31"]
+          }
+        },
+        {
+          "miejscowosc": "Mietniów",
+          "przystanek": "Mietniów Pod Aniołem (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:24", "7:26", "8:21", "9:16", "10:11", "11:36", "12:31", "13:46", "14:51", "16:38", "18:30"],
+            "soboty": ["7:56", "12:02", "16:32"]
+          }
+        },
+        {
+          "miejscowosc": "Mietniów",
+          "przystanek": "Mietniów Szkoła (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:26", "7:28", "8:23", "9:18", "10:13", "11:38", "12:33", "13:48", "14:53", "16:40", "18:32"],
+            "soboty": ["7:58", "12:04", "16:34"]
+          }
+        },
+        {
+          "miejscowosc": "Mietniów",
+          "przystanek": "Mietniów Skrzynki (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:27", "7:29", "8:24", "9:19", "10:14", "11:39", "12:34", "13:49", "14:54", "16:41", "18:33"],
+            "soboty": ["7:59", "12:05", "16:35"]
+          }
+        },
+        {
+          "miejscowosc": "Mietniów",
+          "przystanek": "Mietniów Stawy (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:28", "7:30", "8:25", "9:20", "10:15", "11:40", "12:35", "13:50", "14:55", "16:42", "18:34"],
+            "soboty": ["8:00", "12:06", "16:36"]
+          }
+        },
+        {
+          "miejscowosc": "Mietniów",
+          "przystanek": "Mietniów Kluczna (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:30", "7:32", "8:27", "9:22", "10:17", "11:42", "12:37", "13:52", "14:57", "16:44", "18:36"],
+            "soboty": ["8:02", "12:08", "16:38"]
+          }
+        },
+        {
+          "miejscowosc": "Raciborsko",
+          "przystanek": "Raciborsko Krzyżówka (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:30", "7:32", "8:27", "9:22", "10:17", "11:42", "12:37", "13:52", "14:57", "16:44", "18:36"],
+            "soboty": ["8:02", "12:08", "16:38"]
+          }
+        },
+        {
+          "miejscowosc": "Grajów",
+          "przystanek": "Grajów Przymiarki (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:32", "7:34", "8:29", "9:24", "10:19", "11:44", "12:39", "13:54", "14:59", "16:46", "18:38"],
+            "soboty": ["8:04", "12:10", "16:40"]
+          }
+        },
+        {
+          "miejscowosc": "Grajów",
+          "przystanek": "Grajów Sklep (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:33", "7:35", "8:30", "9:25", "10:20", "11:45", "12:40", "13:55", "15:00", "16:47", "18:39"],
+            "soboty": ["8:05", "12:11", "16:41"]
+          }
+        },
+        {
+          "miejscowosc": "Grajów",
+          "przystanek": "Grajów Szkoła (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:34", "7:36", "8:31", "9:26", "10:21", "11:46", "12:41", "13:56", "15:01", "16:48", "18:40"],
+            "soboty": ["8:06", "12:12", "16:42"]
+          }
+        },
+        {
+          "miejscowosc": "Grajów",
+          "przystanek": "Grajów Podlas (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:35", "7:37", "8:32", "9:27", "10:22", "11:47", "12:42", "13:57", "15:02", "16:49", "18:41"],
+            "soboty": ["8:07", "12:13", "16:43"]
+          }
+        },
+        {
+          "miejscowosc": "Grajów",
+          "przystanek": "Grajów Katy (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:35", "7:37", "8:32", "9:27", "10:22", "11:47", "12:42", "13:57", "15:02", "16:49", "18:41"],
+            "soboty": ["8:07", "12:13", "16:43"]
+          }
+        },
+        {
+          "miejscowosc": "Grajów",
+          "przystanek": "Grajów Boisko (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:37", "7:39", "8:34", "9:29", "10:24", "11:49", "12:44", "13:59", "15:04", "16:51", "18:43"],
+            "soboty": ["8:09", "12:15", "16:45"]
+          }
+        },
+        {
+          "miejscowosc": "Grajów",
+          "przystanek": "Grajów Dębówka (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:38", "7:40", "8:35", "9:30", "10:25", "11:50", "12:45", "14:00", "15:05", "16:52", "18:44"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Grajów",
+          "przystanek": "Grajów Żakowa (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:38", "7:40", "8:35", "9:30", "10:25", "11:50", "12:45", "14:00", "15:05", "16:52", "18:44"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Hucisko",
+          "przystanek": "Hucisko Skrzyżowanie (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:39", "7:41", "8:36", "9:31", "10:26", "11:51", "12:46", "14:01", "15:06", "16:53", "18:45"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Hucisko",
+          "przystanek": "Hucisko Las (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:41", "7:43", "8:38", "9:33", "10:28", "11:53", "12:48", "14:03", "15:08", "16:55", "18:47"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Hucisko",
+          "przystanek": "Hucisko Centrum (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:43", "7:45", "8:40", "9:35", "10:30", "11:55", "12:50", "14:05", "15:10", "16:57", "18:49"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Hucisko",
+          "przystanek": "Hucisko Pasternik (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:44", "7:46", "8:41", "9:36", "10:31", "11:56", "12:51", "14:06", "15:11", "16:58", "18:50"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Dobranowice",
+          "przystanek": "Dobranowice Wola Dobranowska (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:46", "7:48", "8:43", "9:38", "10:33", "11:58", "12:53", "14:08", "15:13", "17:00", "18:52"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Dobranowice",
+          "przystanek": "Dobranowice Las Winny (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:48", "7:50", "8:45", "9:40", "10:35", "12:00", "12:55", "14:10", "15:15", "17:02", "18:54"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Dobranowice",
+          "przystanek": "Dobranowice Szkoła (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["6:49", "7:51", "8:46", "9:41", "10:36", "12:01", "12:56", "14:11", "15:16", "17:03", "18:55"],
+            "soboty": []
+          }
+        }
+      ]
+    },
+    {
+      "nazwa": "Dobranowice Szkoła - Wieliczka Centrum",
+      "trasa": [
+        {
+          "miejscowosc": "Dobranowice",
+          "przystanek": "Dobranowice Szkoła",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:00", "8:00", "9:00", "10:08", "11:16", "12:30", "13:30", "14:25", "15:22", "17:09", "19:01"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Dobranowice",
+          "przystanek": "Dobranowice Las Winny (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:01", "8:01", "9:01", "10:09", "11:17", "12:31", "13:31", "14:26", "15:23", "17:10", "19:02"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Dobranowice",
+          "przystanek": "Dobranowice Wola Dobranowska (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:03", "8:03", "9:03", "10:11", "11:19", "12:33", "13:33", "14:28", "15:25", "17:12", "19:04"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Hucisko",
+          "przystanek": "Hucisko Pasternik (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:04", "8:04", "9:04", "10:12", "11:20", "12:34", "13:34", "14:29", "15:26", "17:13", "19:05"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Hucisko",
+          "przystanek": "Hucisko Centrum (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:06", "8:06", "9:06", "10:14", "11:22", "12:36", "13:36", "14:31", "15:28", "17:15", "19:07"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Hucisko",
+          "przystanek": "Hucisko Las (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:08", "8:08", "9:08", "10:16", "11:24", "12:38", "13:38", "14:33", "15:30", "17:17", "19:09"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Hucisko",
+          "przystanek": "Hucisko Skrzyżowanie (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:09", "8:09", "9:09", "10:17", "11:25", "12:39", "13:39", "14:34", "15:31", "17:18", "19:10"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Grajów",
+          "przystanek": "Grajów Żakowa (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:10", "8:10", "9:10", "10:18", "11:26", "12:40", "13:40", "14:35", "15:32", "17:19", "19:11"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Grajów",
+          "przystanek": "Grajów Dębówka (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:10", "8:10", "9:10", "10:18", "11:26", "12:40", "13:40", "14:35", "15:32", "17:19", "19:11"],
+            "soboty": []
+          }
+        },
+        {
+          "miejscowosc": "Grajów",
+          "przystanek": "Grajów Boisko (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:12", "8:12", "9:12", "10:20", "11:28", "12:42", "13:42", "14:37", "15:34", "17:21", "19:13"],
+            "soboty": ["8:30", "12:30", "17:00"]
+          }
+        },
+        {
+          "miejscowosc": "Grajów",
+          "przystanek": "Grajów Katy (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:13", "8:13", "9:13", "10:21", "11:29", "12:43", "13:43", "14:38", "15:35", "17:22", "19:14"],
+            "soboty": ["8:31", "12:31", "17:01"]
+          }
+        },
+        {
+          "miejscowosc": "Grajów",
+          "przystanek": "Grajów Podlas (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:14", "8:14", "9:14", "10:22", "11:30", "12:44", "13:44", "14:39", "15:36", "17:23", "19:15"],
+            "soboty": ["8:32", "12:32", "17:02"]
+          }
+        },
+        {
+          "miejscowosc": "Grajów",
+          "przystanek": "Grajów Szkoła (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:14", "8:14", "9:14", "10:22", "11:30", "12:44", "13:44", "14:39", "15:36", "17:23", "19:15"],
+            "soboty": ["8:32", "12:32", "17:02"]
+          }
+        },
+        {
+          "miejscowosc": "Grajów",
+          "przystanek": "Grajów Sklep (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:15", "8:15", "9:15", "10:23", "11:31", "12:45", "13:45", "14:40", "15:37", "17:24", "19:16"],
+            "soboty": ["8:33", "12:33", "17:03"]
+          }
+        },
+        {
+          "miejscowosc": "Grajów",
+          "przystanek": "Grajów Przymiarki (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:16", "8:16", "9:16", "10:24", "11:32", "12:46", "13:46", "14:41", "15:38", "17:25", "19:17"],
+            "soboty": ["8:34", "12:34", "17:04"]
+          }
+        },
+        {
+          "miejscowosc": "Raciborsko",
+          "przystanek": "Raciborsko Krzyżówka (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:18", "8:18", "9:18", "10:26", "11:34", "12:48", "13:48", "14:43", "15:40", "17:27", "19:19"],
+            "soboty": ["8:36", "12:36", "17:06"]
+          }
+        },
+        {
+          "miejscowosc": "Mietniów",
+          "przystanek": "Mietniów Kluczna (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:18", "8:18", "9:18", "10:26", "11:34", "12:48", "13:48", "14:43", "15:40", "17:27", "19:19"],
+            "soboty": ["8:36", "12:36", "17:06"]
+          }
+        },
+        {
+          "miejscowosc": "Mietniów",
+          "przystanek": "Mietniów Stawy (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:20", "8:20", "9:20", "10:28", "11:36", "12:50", "13:50", "14:45", "15:42", "17:29", "19:21"],
+            "soboty": ["8:38", "12:38", "17:08"]
+          }
+        },
+        {
+          "miejscowosc": "Mietniów",
+          "przystanek": "Mietniów Skrzynki (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:21", "8:21", "9:21", "10:29", "11:37", "12:51", "13:51", "14:46", "15:43", "17:30", "19:22"],
+            "soboty": ["8:39", "12:39", "17:09"]
+          }
+        },
+        {
+          "miejscowosc": "Mietniów",
+          "przystanek": "Mietniów Szkoła (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:22", "8:22", "9:22", "10:30", "11:38", "12:52", "13:52", "14:47", "15:44", "17:31", "19:23"],
+            "soboty": ["8:40", "12:40", "17:10"]
+          }
+        },
+        {
+          "miejscowosc": "Mietniów",
+          "przystanek": "Mietniów Pod Aniołem (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:24", "8:24", "9:24", "10:32", "11:40", "12:54", "13:54", "14:49", "15:46", "17:33", "19:25"],
+            "soboty": ["8:42", "12:42", "17:12"]
+          }
+        },
+        {
+          "miejscowosc": "Mietniów",
+          "przystanek": "Pawlikowice Granica (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:25", "8:25", "9:25", "10:33", "11:41", "12:55", "13:55", "14:50", "15:47", "17:34", "19:26"],
+            "soboty": ["8:43", "12:43", "17:13"]
+          }
+        },
+        {
+          "miejscowosc": "Pawlikowice",
+          "przystanek": "Pawlikowice Cmentarz (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:27", "8:27", "9:27", "10:35", "11:43", "12:57", "13:57", "14:52", "15:49", "17:36", "19:28"],
+            "soboty": ["8:45", "12:45", "17:15"]
+          }
+        },
+        {
+          "miejscowosc": "Pawlikowice",
+          "przystanek": "Pawlikowice Krzyż (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:29", "8:29", "9:29", "10:37", "11:45", "12:59", "13:59", "14:54", "15:51", "17:38", "19:30"],
+            "soboty": ["8:46", "12:46", "17:16"]
+          }
+        },
+        {
+          "miejscowosc": "Pawlikowice",
+          "przystanek": "Pawlikowice Skrzyżowanie (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:30", "8:30", "9:30", "10:38", "11:46", "13:00", "14:00", "14:55", "15:52", "17:39", "19:31"],
+            "soboty": ["8:48", "12:48", "17:18"]
+          }
+        },
+        {
+          "miejscowosc": "Pawlikowice",
+          "przystanek": "Pawlikowice (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:31", "8:31", "9:31", "10:39", "11:47", "13:01", "14:01", "14:56", "15:53", "17:40", "19:32"],
+            "soboty": ["8:49", "12:49", "17:19"]
+          }
+        },
+        {
+          "miejscowosc": "Pawlikowice",
+          "przystanek": "Pawlikowice Taszyce (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:32", "8:32", "9:32", "10:40", "11:48", "13:02", "14:02", "14:57", "15:54", "17:41", "19:33"],
+            "soboty": ["8:50", "12:50", "17:20"]
+          }
+        },
+        {
+          "miejscowosc": "Rożnowa",
+          "przystanek": "Pawlikowice Rożnowa (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:34", "8:34", "9:34", "10:42", "11:50", "13:04", "14:04", "14:59", "15:56", "17:43", "19:35"],
+            "soboty": ["8:52", "12:52", "17:22"]
+          }
+        },
+        {
+          "miejscowosc": "Wieliczka",
+          "przystanek": "Wieliczka Pod Baranem (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:35", "8:35", "9:35", "10:43", "11:51", "13:05", "14:05", "15:00", "15:57", "17:44", "19:36"],
+            "soboty": ["8:53", "12:53", "17:23"]
+          }
+        },
+        {
+          "miejscowosc": "Wieliczka",
+          "przystanek": "Wieliczka Asnyka (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:37", "8:37", "9:37", "10:45", "11:53", "13:07", "14:07", "15:02", "15:59", "17:46", "19:38"],
+            "soboty": ["8:55", "12:55", "17:25"]
+          }
+        },
+        {
+          "miejscowosc": "Wieliczka",
+          "przystanek": "Wieliczka Cmentarz (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:40", "8:40", "9:40", "10:48", "11:56", "13:10", "14:10", "15:05", "16:02", "17:49", "19:41"],
+            "soboty": ["8:58", "12:58", "17:28"]
+          }
+        },
+        {
+          "miejscowosc": "Wieliczka",
+          "przystanek": "Wieliczka Klasztor (NŻ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:42", "8:42", "9:42", "10:50", "11:58", "13:12", "14:12", "15:07", "16:04", "17:51", "19:43"],
+            "soboty": ["9:00", "13:00", "17:30"]
+          }
+        },
+        {
+          "miejscowosc": "Wieliczka",
+          "przystanek": "Wieliczka Mickiewicza (NZ)",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:42", "8:42", "9:42", "10:50", "11:58", "13:12", "14:12", "15:07", "16:04", "17:51", "19:43"],
+            "soboty": ["9:00", "13:00", "17:30"]
+          }
+        },
+        {
+          "miejscowosc": "Wieliczka",
+          "przystanek": "Wieliczka Centrum Dw.",
+          "odjazdy": {
+            "poniedzialek_piatek": ["7:44", "8:44", "9:44", "10:52", "12:00", "13:14", "14:14", "15:09", "16:06", "17:53", "19:45"],
+            "soboty": ["9:02", "13:02", "17:32"]
+          }
+        }
+      ]
+    }
+  ]
+}

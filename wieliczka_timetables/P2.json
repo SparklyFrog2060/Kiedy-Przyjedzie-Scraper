@@ -1,0 +1,55 @@
+{
+  "linia": "P2",
+  "waznosc_od": "2026-01-01",
+  "kierunki": [
+    {
+      "nazwa": "Wieliczka Centrum - Podstolice Centrum",
+      "trasa": [
+        {"przystanek": "Wieliczka Centrum Dw.", "odjazdy": {"poniedzialek_piatek": ["5:11", "7:20", "9:11", "10:41", "12:16", "13:41", "15:15", "17:15", "19:16", "21:15"]}},
+        {"przystanek": "Wieliczka Solne Miasto (NŻ)", "odjazdy": {"poniedzialek_piatek": ["5:15", "7:24", "9:15", "10:45", "12:20", "13:45", "15:19", "17:19", "19:20", "21:19"]}},
+        {"przystanek": "ul. Sadowa Szkoła (NŻ)", "odjazdy": {"poniedzialek_piatek": ["5:16", "7:25", "9:16", "10:46", "12:21", "13:46", "15:20", "17:20", "19:21", "21:20"]}},
+        {"przystanek": "Krzyszkowice Dom Ludowy (NŻ)", "odjazdy": {"poniedzialek_piatek": ["5:17", "7:26", "9:17", "10:47", "12:22", "13:47", "15:21", "17:21", "19:22", "21:21"]}},
+        {"przystanek": "Krzyszkowice Kasztanowa II (NZ)", "odjazdy": {"poniedzialek_piatek": ["5:18", "7:27", "9:18", "10:48", "12:23", "13:48", "15:22", "17:22", "19:23", "21:22"]}},
+        {"przystanek": "Krzyszkowice Kasztanowa I (NŻ)", "odjazdy": {"poniedzialek_piatek": ["5:19", "7:28", "9:19", "10:49", "12:24", "13:49", "15:23", "17:23", "19:24", "21:23"]}},
+        {"przystanek": "ul. Sadowa Gościniec (NŻ)", "odjazdy": {"poniedzialek_piatek": ["5:20", "7:29", "9:20", "10:50", "12:25", "13:50", "15:24", "17:24", "19:25", "21:24"]}},
+        {"przystanek": "Krzyszkowice Kościół (NŻ)", "odjazdy": {"poniedzialek_piatek": ["5:21", "7:30", "9:21", "10:51", "12:26", "13:51", "15:25", "17:25", "19:26", "21:25"]}},
+        {"przystanek": "ul. Sadowa Szkoła (NŻ)", "odjazdy": {"poniedzialek_piatek": ["5:22", "7:31", "9:22", "10:52", "12:27", "13:52", "15:26", "17:26", "19:27", "21:26"]}},
+        {"przystanek": "Wieliczka Solne Miasto (NŻ)", "odjazdy": {"poniedzialek_piatek": ["5:23", "7:32", "9:23", "10:53", "12:28", "13:53", "15:27", "17:27", "19:28", "21:27"]}},
+        {"przystanek": "Wieliczka ul.J.Jedynaka (NZ)", "odjazdy": {"poniedzialek_piatek": ["5:25", "7:34", "9:25", "10:55", "12:30", "13:55", "15:29", "17:29", "19:30", "21:29"]}},
+        {"przystanek": "Grabówki Żłobek (NŻ)", "odjazdy": {"poniedzialek_piatek": ["5:26", "7:35", "9:26", "10:56", "12:31", "13:56", "15:30", "17:30", "19:31", "21:30"]}},
+        {"przystanek": "Grabówki Krzyżówka (NŻ)", "odjazdy": {"poniedzialek_piatek": ["5:27", "7:36", "9:27", "10:57", "12:32", "13:57", "15:31", "17:31", "19:32", "21:31"]}},
+        {"przystanek": "Grabówki Kowalówka (NŻ)", "odjazdy": {"poniedzialek_piatek": ["5:29", "7:38", "9:29", "10:59", "12:34", "13:59", "15:33", "17:33", "19:34", "21:33"]}},
+        {"przystanek": "Grabówki Babiny (NŻ)", "odjazdy": {"poniedzialek_piatek": ["5:30", "7:39", "9:30", "11:00", "12:35", "14:00", "15:34", "17:34", "19:35", "21:34"]}},
+        {"przystanek": "Grabówki Krzyżowa (NŻ)", "odjazdy": {"poniedzialek_piatek": ["5:30", "7:39", "9:30", "11:00", "12:35", "14:00", "15:34", "17:34", "19:35", "21:34"]}},
+        {"przystanek": "Grabówki Pętla (NZ)", "odjazdy": {"poniedzialek_piatek": ["5:32", "7:41", "9:32", "11:02", "12:37", "14:02", "15:36", "17:36", "19:37", "21:36"]}},
+        {"przystanek": "Grabówki Pętla (NŻ)", "odjazdy": {"poniedzialek_piatek": ["5:32", "7:41", "9:32", "11:02", "12:37", "14:02", "15:36", "17:36", "19:37", "21:36"]}},
+        {"przystanek": "Podstolice Zamłynie (NŻ)", "odjazdy": {"poniedzialek_piatek": ["5:34", "7:43", "9:34", "11:04", "12:39", "14:04", "15:38", "17:38", "19:39", "21:38"]}},
+        {"przystanek": "Podstolice Centrum", "odjazdy": {"poniedzialek_piatek": ["5:36", "7:45", "9:36", "11:06", "12:41", "14:06", "15:40", "17:40", "19:41", "21:40"]}}
+      ]
+    },
+    {
+      "nazwa": "Podstolice Centrum - Wieliczka Centrum",
+      "trasa": [
+        {"przystanek": "Podstolice Centrum", "odjazdy": {"poniedzialek_piatek": ["4:36", "6:25", "8:25", "9:56", "11:36", "12:58", "14:35", "16:35", "18:36", "20:35", "22:36"]}},
+        {"przystanek": "Podstolice Zamłynie (NŻ)", "odjazdy": {"poniedzialek_piatek": ["4:38", "6:27", "8:27", "9:58", "11:38", "13:00", "14:37", "16:37", "18:38", "20:37", "22:38"]}},
+        {"przystanek": "Grabówki Pętla (NŻ)", "odjazdy": {"poniedzialek_piatek": ["4:40", "6:29", "8:29", "10:00", "11:40", "13:02", "14:39", "16:39", "18:40", "20:39", "22:40"]}},
+        {"przystanek": "Grabówki Krzyżowa (NŻ)", "odjazdy": {"poniedzialek_piatek": ["4:42", "6:31", "8:31", "10:02", "11:42", "13:04", "14:41", "16:41", "18:42", "20:41", "22:42"]}},
+        {"przystanek": "Grabówki Babiny (NŻ)", "odjazdy": {"poniedzialek_piatek": ["4:42", "6:31", "8:31", "10:02", "11:42", "13:04", "14:41", "16:41", "18:42", "20:41", "22:42"]}},
+        {"przystanek": "Grabówki Kowalówka (NŻ)", "odjazdy": {"poniedzialek_piatek": ["4:43", "6:32", "8:32", "10:03", "11:43", "13:05", "14:42", "16:42", "18:43", "20:42", "22:43"]}},
+        {"przystanek": "Grabówki Krzyżówka (NŻ)", "odjazdy": {"poniedzialek_piatek": ["4:44", "6:33", "8:33", "10:04", "11:44", "13:06", "14:43", "16:43", "18:44", "20:43", "22:44"]}},
+        {"przystanek": "Grabówki Żłobek (NŻ)", "odjazdy": {"poniedzialek_piatek": ["4:45", "6:34", "8:34", "10:05", "11:45", "13:07", "14:44", "16:44", "18:45", "20:44", "22:45"]}},
+        {"przystanek": "Wieliczka ul.J.Jedynaka (NZ)", "odjazdy": {"poniedzialek_piatek": ["4:47", "6:36", "8:36", "10:07", "11:47", "13:09", "14:46", "16:46", "18:47", "20:46", "22:47"]}},
+        {"przystanek": "Wieliczka Solne Miasto (NŻ)", "odjazdy": {"poniedzialek_piatek": ["4:49", "6:38", "8:38", "10:09", "11:49", "13:11", "14:48", "16:48", "18:49", "20:48", "22:49"]}},
+        {"przystanek": "ul. Sadowa Szkoła (NŻ)", "odjazdy": {"poniedzialek_piatek": ["4:51", "6:40", "8:40", "10:11", "11:51", "13:13", "14:50", "16:50", "18:51", "20:50", "22:51"]}},
+        {"przystanek": "Krzyszkowice Kościół (NŻ)", "odjazdy": {"poniedzialek_piatek": ["4:52", "6:41", "8:41", "10:12", "11:52", "13:14", "14:51", "16:51", "18:52", "20:51", "22:52"]}},
+        {"przystanek": "Krzyszkowice Kasztanowa I (NŻ)", "odjazdy": {"poniedzialek_piatek": ["4:53", "6:42", "8:42", "10:13", "11:53", "13:15", "14:52", "16:52", "18:53", "20:52", "22:53"]}},
+        {"przystanek": "Krzyszkowice Kasztanowa II (NŻ)", "odjazdy": {"poniedzialek_piatek": ["4:54", "6:43", "8:43", "10:14", "11:54", "13:16", "14:53", "16:53", "18:54", "20:53", "22:54"]}},
+        {"przystanek": "Krzyszkowice Dom Ludowy (NŻ)", "odjazdy": {"poniedzialek_piatek": ["4:55", "6:44", "8:44", "10:15", "11:55", "13:17", "14:54", "16:54", "18:55", "20:54", "22:55"]}},
+        {"przystanek": "ul. Sadowa Szkoła (NŻ)", "odjazdy": {"poniedzialek_piatek": ["4:56", "6:45", "8:45", "10:16", "11:56", "13:18", "14:55", "16:55", "18:56", "20:55", "22:56"]}},
+        {"przystanek": "Wieliczka Os. Kościuszki (NZ)", "odjazdy": {"poniedzialek_piatek": ["4:58", "6:47", "8:47", "10:18", "11:58", "13:20", "14:57", "16:57", "18:58", "20:57", "22:58"]}},
+        {"przystanek": "Wieliczka Park (NŻ)", "odjazdy": {"poniedzialek_piatek": ["5:00", "6:49", "8:49", "10:20", "12:00", "13:22", "14:59", "16:59", "19:00", "20:59", "23:00"]}},
+        {"przystanek": "Wieliczka Centrum Dw.", "odjazdy": {"poniedzialek_piatek": ["5:01", "6:50", "8:50", "10:21", "12:01", "13:23", "15:00", "17:00", "19:01", "21:00", "23:01"]}}
+      ]
+    }
+  ]
+}

@@ -23,7 +23,7 @@
         "Brzegi Pętla"
       ]
     },
-    "updated": 1784398018
+    "updated": 1784475869
   },
   "krakow:3380": {
     "lines": {},
@@ -106,13 +106,17 @@
         "Dobczyce Witosa (pętla)"
       ],
       "A8": [
-        "Dobczyce Witosa (pętla)"
+        "Dobczyce Witosa (pętla)",
+        "Pogorzany Diabli Kamień"
       ],
       "A16": [
         "Myślenice D.A."
+      ],
+      "A59": [
+        "Dąbrowica Szkoła"
       ]
     },
-    "updated": 1784386649
+    "updated": 1784471798
   },
   "mld:621281:669721": {
     "lines": {
@@ -159,7 +163,7 @@
         "Wieliczka Centrum Dw."
       ]
     },
-    "updated": 1784399192
+    "updated": 1784476297
   },
   "wieliczka:2359121:1898459": {
     "lines": {},
@@ -183,7 +187,7 @@
         "Wieliczka Kampus"
       ]
     },
-    "updated": 1784399192
+    "updated": 1784476251
   },
   "mld:621282:669722": {
     "lines": {
@@ -200,16 +204,24 @@
         "Dobczyce Witosa (pętla)"
       ],
       "A18": [
-        "Niepołomice Dworzec"
+        "Niepołomice Dworzec",
+        "Siedlec Centrum"
       ],
       "A8": [
-        "Dobczyce Witosa (pętla)"
+        "Dobczyce Witosa (pętla)",
+        "Pogorzany Diabli Kamień"
       ],
       "A16": [
         "Myślenice D.A."
+      ],
+      "A19": [
+        "Olszowice Pętla"
+      ],
+      "A59": [
+        "Dąbrowica Szkoła"
       ]
     },
-    "updated": 1784389967
+    "updated": 1784476011
   },
   "krakow:682": {
     "lines": {
@@ -278,6 +290,158 @@
         "Myślenice D.A."
       ]
     },
-    "updated": 1784398872
+    "updated": 1784469081
+  },
+  "mld:621260:669683": {
+    "lines": {
+      "A2": [
+        "Wieliczka Centrum"
+      ]
+    },
+    "updated": 1784469103
+  },
+  "wieliczka:1832084:1898439": {
+    "lines": {},
+    "updated": 1784471556
+  },
+  "wieliczka:1832084:1898440": {
+    "lines": {},
+    "updated": 1784471570
+  },
+  "mld:2217796:2302441": {
+    "lines": {},
+    "updated": 1784471576
+  },
+  "wieliczka:1831937:1898587": {
+    "lines": {},
+    "updated": 1784471873
+  },
+  "wieliczka:1831937:1898588": {
+    "lines": {},
+    "updated": 1784471880
+  },
+  "mld:1841322:1909455": {
+    "lines": {},
+    "updated": 1784471884
+  },
+  "mld:1841322:1909456": {
+    "lines": {
+      "A16": [
+        "Myślenice D.A."
+      ]
+    },
+    "updated": 1784471889
+  },
+  "wieliczka:1831947:1898571": {
+    "lines": {},
+    "updated": 1784471919
+  },
+  "mld:621279:669718": {
+    "lines": {
+      "A8": [
+        "Dobczyce Witosa (pętla)",
+        "Pogorzany Diabli Kamień"
+      ],
+      "A6": [
+        "Łapanów Rynek"
+      ],
+      "A16": [
+        "Myślenice D.A."
+      ],
+      "A9": [
+        "Limanowa Zygmunta Augusta"
+      ],
+      "A17": [
+        "Dobczyce Witosa (pętla)"
+      ],
+      "A2": [
+        "Myślenice D.A."
+      ]
+    },
+    "updated": 1784471952
+  },
+  "wieliczka:1832119:1898481": {
+    "lines": {
+      "J1": [
+        "Janowice Szkoła"
+      ]
+    },
+    "updated": 1784472673
+  },
+  "wieliczka:1832119:1898482": {
+    "lines": {
+      "J1": [
+        "Wieliczka Centrum Dw."
+      ]
+    },
+    "updated": 1784472530
+  },
+  "krakow:2816": {
+    "lines": {
+      "244": [
+        "Nowy Bieżanów Południe"
+      ]
+    },
+    "updated": 1784472537
+  },
+  "mld:1841553:1909437": {
+    "lines": {},
+    "updated": 1784472545
+  },
+  "mld:1841553:1909438": {
+    "lines": {
+      "A19": [
+        "Wieliczka Centrum"
+      ]
+    },
+    "updated": 1784472644
+  },
+  "wieliczka:1832080:1898434": {
+    "lines": {
+      "Z1": [
+        "Wieliczka Centrum Dw."
+      ]
+    },
+    "updated": 1784476229
+  },
+  "krakow:3270": {
+    "lines": {},
+    "updated": 1784472702
+  },
+  "mld:1841543:1909901": {
+    "lines": {},
+    "updated": 1784472710
+  },
+  "mld:1841543:1909902": {
+    "lines": {
+      "A18": [
+        "Niepołomice Dworzec"
+      ]
+    },
+    "updated": 1784472716
+  },
+  "mld:2394150:2490959": {
+    "lines": {
+      "A55": [
+        "Wytrzyszczka"
+      ]
+    },
+    "updated": 1784474849
+  },
+  "wieliczka:1831930:1898275": {
+    "lines": {},
+    "updated": 1784474858
+  },
+  "wieliczka:1831930:1898276": {
+    "lines": {
+      "J1": [
+        "Wieliczka Centrum Dw."
+      ]
+    },
+    "updated": 1784475632
+  },
+  "wieliczka:2359066:1898658": {
+    "lines": {},
+    "updated": 1784476135
   }
 }
