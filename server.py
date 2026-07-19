@@ -157,9 +157,9 @@ def _update_stop_lines(system: str, stop_id: str, rows_with_directions):
         if not line:
             continue
         if line not in entry["lines"]:
-            entry["lines"][line] = set()
-        if direction:
-            entry["lines"][line].add(direction)
+            entry["lines"][line] = []
+        if direction and direction not in entry["lines"][line]:
+            entry["lines"][line].append(direction)
     entry["updated"] = int(time.time())
     # Persist changes so cache survives restarts
     try:
@@ -219,34 +219,60 @@ def _load_wieliczka_timetables():
     return timetables
 
 
-async def _get_wieliczka_schedule_for_stop(stop_id: str, day: str):
-    key = f"wieliczka:{stop_id}"
-    cache_entry = stop_lines_cache.get(key, {})
-    line_mapping = cache_entry.get("lines", {})
-
-    if not line_mapping:
-        departures_data = await api_get_departures(stop_id)
-        line_mapping = {}
-        rows_for_cache = []
-        for row in departures_data.get("departures", []):
-            line = row.get("line")
-            direction = row.get("direction", "")
-            if not line:
+def _get_wieliczka_line_schedule(line_id: str):
+    """Get line schedule for a specific Wieliczka line."""
+    timetables = _load_wieliczka_timetables()
+    line_data = timetables.get(line_id.upper())
+    if not line_data:
+        return None
+    
+    # Build response in format expected by frontend
+    directions = []
+    for kierunek in line_data.get("kierunki", []):
+        direction_name = kierunek.get("nazwa", "")
+        stops = []
+        
+        for trasa in kierunek.get("trasa", []):
+            # Handle both formats: with "miejscowosc" (J1, B2, D2, R2) and without (G3, G4, etc.)
+            stop_name = trasa.get("przystanek", "")
+            if not stop_name:
                 continue
-            line_mapping.setdefault(line, set()).add(direction)
-            rows_for_cache.append((line, direction))
+            
+            # Build schedule for all days
+            schedule = {
+                "weekday": trasa.get("odjazdy", {}).get("poniedzialek_piatek", []),
+                "saturday": trasa.get("odjazdy", {}).get("soboty", []),
+                "sunday": trasa.get("odjazdy", {}).get("niedziele", []),
+            }
+            
+            stops.append({
+                "name": stop_name,
+                "schedule": schedule
+            })
+        
+        directions.append({
+            "name": direction_name,
+            "stops": stops
+        })
+    
+    return {
+        "line": line_data.get("linia", ""),
+        "name": f"Linia {line_data.get('linia', '')}",
+        "carrier_color": "#05f234",
+        "directions": directions
+    }
 
-        if rows_for_cache:
-            _update_stop_lines("wieliczka", stop_id, rows_for_cache)
 
-    pdf_index = _build_wieliczka_pdf_index()
+async def _get_wieliczka_schedule_for_stop(stop_id: str, day: str):
+    # Get stop name from API
     stop_name = None
     try:
         stop_name = (await api_get_departures(stop_id)).get("stop_name")
     except Exception:
         stop_name = f"Wieliczka {stop_id}"
-
-    # Load parsed timetables from JSON
+    stop_name_lower = (stop_name or "").lower()
+    
+    # Load timetables from JSON
     timetables_data = _load_wieliczka_timetables()
     
     # Map day key to JSON field
@@ -257,39 +283,34 @@ async def _get_wieliczka_schedule_for_stop(stop_id: str, day: str):
     }
     day_field = day_field_map.get(day, "poniedzialek_piatek")
     
+    # Build schedule directly from JSON - only include lines that serve this stop
     schedule = []
-    for line, directions in sorted(line_mapping.items()):
-        for direction in sorted(directions):
-            line_code = line.strip().upper()
-            pdf = pdf_index.get(line_code)
-            
-            # Try to get times from parsed JSON
-            times = []
-            line_data = timetables_data.get(line_code)
-            if line_data:
-                # Find matching direction in JSON
-                for kierunek in line_data.get("kierunki", []):
-                    # Match direction name (fuzzy match)
-                    if direction.lower() in kierunek.get("nazwa", "").lower() or kierunek.get("nazwa", "").lower() in direction.lower():
-                        # Find the stop that matches current stop_id
-                        for trasa in kierunek.get("trasa", []):
-                            # Get times from this stop
-                            stop_times = trasa.get("odjazdy", {}).get(day_field, [])
-                            if stop_times:
-                                times = stop_times
-                                break
-                        break
-            
-            schedule.append({
-                "line": line_code,
-                "direction": direction,
-                "times": times,
-                "pdf_url": pdf["path"] if pdf else None,
-                "pdf_name": pdf["name"] if pdf else None,
-                "day": day,
-                "day_label": _get_day_label(day),
-            })
-
+    for line_code, line_data in timetables_data.items():
+        for kierunek in line_data.get("kierunki", []):
+            direction_name = kierunek.get("nazwa", "")
+            # Check if this stop is in this direction's route
+            for trasa in kierunek.get("trasa", []):
+                json_stop_name = trasa.get("przystanek", "")
+                # Normalize stop names for comparison - remove parenthetical suffixes
+                json_stop_base = json_stop_name.split('(')[0].strip().lower()
+                stop_base = stop_name_lower.split('(')[0].strip()
+                if stop_base in json_stop_base or json_stop_base in stop_base:
+                    # This stop is in this direction's route - get times
+                    stop_times = trasa.get("odjazdy", {}).get(day_field, [])
+                    schedule.append({
+                        "line": line_code,
+                        "direction": direction_name,
+                        "times": stop_times,
+                        "pdf_url": None,
+                        "pdf_name": None,
+                        "day": day,
+                        "day_label": _get_day_label(day),
+                    })
+                    break  # Only add once per direction
+    
+    # Sort schedule by line and direction
+    schedule.sort(key=lambda x: (x["line"], x["direction"]))
+    
     return {
         "success": True,
         "stop_id": stop_id,
@@ -786,6 +807,18 @@ async def api_get_mld_departures(stop_id: str):
         "stop_name": stop_name,
         "departures": deps,
     }
+
+
+# ─────────────────────────────────────────────
+# Line schedule endpoint
+# ─────────────────────────────────────────────
+@app.get("/api/line/{line_id}")
+async def api_get_line_schedule(line_id: str):
+    """Get schedule for a specific Wieliczka line by line ID."""
+    result = _get_wieliczka_line_schedule(line_id)
+    if not result:
+        raise HTTPException(status_code=404, detail="Nie znaleziono rozkładu dla tej linii")
+    return result
 
 
 # ─────────────────────────────────────────────

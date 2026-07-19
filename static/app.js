@@ -31,6 +31,30 @@ const mapView = document.getElementById('mapView');
 
 const SCHEDULE_SYSTEMS = ['wieliczka', 'mld'];
 
+// Wieliczka line directions for search
+const WIELICKA_DIRECTIONS = [
+    { line: 'J1', direction: 'Wieliczka Centrum - Janowice Szkoła' },
+    { line: 'J1', direction: 'Janowice Szkoła - Wieliczka Centrum Dw.' },
+    { line: 'R2', direction: 'Wieliczka Centrum - Jankówka Skrzyżowanie' },
+    { line: 'R2', direction: 'Jankówka Skrzyżowanie - Wieliczka Centrum' },
+    { line: 'G4', direction: 'Wieliczka Centrum - Brzegi Pętla' },
+    { line: 'G4', direction: 'Brzegi Pętla - Wieliczka Centrum Dw.' },
+    { line: 'B2', direction: 'Wieliczka Centrum - Brzegi Pętla' },
+    { line: 'B2', direction: 'Brzegi Pętla - Wieliczka Centrum' },
+    { line: 'D2', direction: 'Wieliczka Centrum - Dobranowice Szkoła' },
+    { line: 'D2', direction: 'Dobranowice Szkoła - Wieliczka Centrum' },
+    { line: 'G3', direction: 'Wieliczka Centrum Dw. - Golkowice Pętla' },
+    { line: 'G3', direction: 'Golkowice Pętla - Wieliczka Centrum Dw.' },
+    { line: 'L1', direction: 'Wieliczka Centrum - Lednica Górna' },
+    { line: 'L1', direction: 'Lednica Górna - Wieliczka Centrum' },
+    { line: 'P2', direction: 'Wieliczka Centrum - Podstolice Centrum' },
+    { line: 'P2', direction: 'Podstolice Centrum - Wieliczka Centrum' },
+    { line: 'W2', direction: 'Wieliczka Centrum - Węgrzce Wielkie Pętla' },
+    { line: 'W2', direction: 'Węgrzce Wielkie Pętla - Wieliczka Centrum' },
+    { line: 'Z1', direction: 'Wieliczka Centrum - Węgrzce Wielkie Pętla Dw.' },
+    { line: 'Z1', direction: 'Węgrzce Wielkie Pętla - Wieliczka Centrum Dw.' },
+];
+
 let unifiedStops = [];
 let currentSystem = 'wieliczka';
 let currentStop = null;
@@ -68,7 +92,9 @@ function getDeparturesUrl(stopId, system = currentSystem) {
 
 function getDayKey() {
     const day = new Date().getDay();
-    return (day === 0 || day === 6) ? 'sat' : 'mon-fri';
+    if (day === 0) return 'sunday';
+    if (day === 6) return 'saturday';
+    return 'weekday';
 }
 
 function loadFavorites() {
@@ -242,6 +268,7 @@ searchInput.addEventListener('input', (e) => {
     if (query.length < 1) { collapseSearchResults(); return; }
 
     const wieliczkaResults = [];
+    const directionResults = [];
     const groupsResults = [];
 
     // Wieliczka: suggested lines still at top
@@ -249,6 +276,13 @@ searchInput.addEventListener('input', (e) => {
     if ("r2".includes(query)) wieliczkaResults.push({ type: 'line', system: 'wieliczka', name: 'Linia R2', id: 'R2', sub: 'Wieliczka - Jankówka' });
     if ("g4".includes(query)) wieliczkaResults.push({ type: 'line', system: 'wieliczka', name: 'Linia G4', id: 'G4', sub: 'Wieliczka - Brzegi' });
     if ("b2".includes(query)) wieliczkaResults.push({ type: 'line', system: 'wieliczka', name: 'Linia B2', id: 'B2', sub: 'Wieliczka - Grabie - Brzegi' });
+
+    // Search for directions in Wieliczka lines
+    WIELICKA_DIRECTIONS.forEach(dir => {
+        if (dir.direction.toLowerCase().includes(query)) {
+            directionResults.push(dir);
+        }
+    });
 
     // Find groups by name in unifiedStops
     const matches = unifiedStops
@@ -271,6 +305,25 @@ searchInput.addEventListener('input', (e) => {
                 <div class="res-info"><span class="res-name">${res.name}</span><span class="res-sub">${res.sub}</span></div>
             `;
             li.addEventListener('click', () => selectLine(res.id));
+            searchResults.appendChild(li);
+        });
+    }
+
+    // Render matched directions
+    if (directionResults.length) {
+        const heading = document.createElement('li');
+        heading.className = 'res-section-heading';
+        heading.textContent = 'Kierunki';
+        searchResults.appendChild(heading);
+
+        directionResults.forEach(res => {
+            const li = document.createElement('li');
+            li.className = 'res-direction';
+            li.innerHTML = `
+                <div class="res-type-badge badge-direction">KIERUNEK</div>
+                <div class="res-info"><span class="res-name">${res.line}</span><span class="res-sub">${res.direction}</span></div>
+            `;
+            li.addEventListener('click', () => selectLine(res.line));
             searchResults.appendChild(li);
         });
     }
@@ -370,7 +423,7 @@ searchInput.addEventListener('input', (e) => {
         });
     }
 
-    if ((wieliczkaResults.length + groupsResults.length) > 0) {
+    if ((wieliczkaResults.length + directionResults.length + groupsResults.length) > 0) {
         // Ensure visible then expand (remove collapsed)
         searchResults.style.display = 'block';
         expandSearchResults();
@@ -457,7 +510,9 @@ function renderLineSchedule() {
     currentLineData.directions.forEach((dir, idx) => {
         const btn = document.createElement('button');
         btn.className = `dir-btn ${idx === currentDirectionIdx ? 'active' : ''}`;
-        btn.textContent = dir.name.split('→')[1] || dir.name;
+        // Extract destination part after " - " separator
+        const parts = dir.name.split(' - ');
+        btn.textContent = parts.length > 1 ? parts[1] : dir.name;
         btn.addEventListener('click', () => {
             currentDirectionIdx = idx;
             renderLineSchedule();
@@ -479,7 +534,6 @@ function renderLineSchedule() {
                 <span class="name">${stop.name}</span>
                 <span class="times">${times.map(t => `<span class="time-pill">${t}</span>`).join('')}</span>
             </div>
-            <button class="check-live-btn" onclick="selectStop({id: '${stop.id}', name: '${stop.name}'}, true)">${departuresButtonHtml()}</button>
         `;
         lineScheduleList.appendChild(item);
     });
